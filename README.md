@@ -1,6 +1,12 @@
-# OmniSeller
+# Lashary FBMarketSuite (OmniSeller v2.7)
 
-OmniSeller 2.0.1 is a Windows x64 desktop application for managing Facebook Marketplace accounts, listing drafts, campaigns, schedules, and automation jobs. The source and installer are proprietary. The owners are Abdul Mueed Lashary and Aswad Ammar Lashary.
+**Developed & Maintained by [LASHARY SOFTWARES](https://github.com/abdulmueedlashary-svg/Lashary_FBMarketSuite) — Abdul Mueed Lashary**
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
+Lashary FBMarketSuite (OmniSeller) is an open-source Windows x64 desktop application built with Flutter and Python for managing Facebook Marketplace accounts, listing drafts, campaigns, schedules, AI video/listing tools, and browser automation jobs.
+
+> Licensed under the [MIT License](LICENSE). You are free to use, modify, and distribute this software with attribution to **LASHARY SOFTWARES (Abdul Mueed Lashary)**.
 
 ## Architecture
 
@@ -60,3 +66,20 @@ python -m pip install -r requirements-build.txt
 The script builds `dist/OmniSeller/` and invokes the installer build. Only the allowlisted public Firebase client configuration is copied into the package. Verify the installer on a clean Windows machine with a test Firebase account and an approved device before distributing it.
 
 The [acquisition review](docs/ACQUISITION_REVIEW.md) records verification results, security review scope, open release checks, and the file inventory.
+
+## Contributing
+
+Contributions, issues, and feature requests are welcome! See [CONTRIBUTORS.md](CONTRIBUTORS.md) for current maintainers and contributors.
+
+1. Fork the repository
+2. Create your feature branch (`git checkout -b feat/my-feature`)
+3. Commit your changes (`git commit -m "feat: add my feature"`)
+4. Push to the branch (`git push origin feat/my-feature`)
+5. Open a Pull Request
+
+## License & Attribution
+
+This project is open source under the **MIT License** — see [LICENSE](LICENSE) for full terms.
+
+**LASHARY SOFTWARES — Abdul Mueed Lashary**  
+GitHub: https://github.com/abdulmueedlashary-svg/Lashary_FBMarketSuite
