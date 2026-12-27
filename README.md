@@ -6,9 +6,14 @@
 
 **Developed & Maintained by [LASHARY SOFTWARES](https://github.com/abdulmueedlashary-svg/Lashary_FBMarketSuite) — Abdul Mueed Lashary**
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Platform: Windows x64](https://img.shields.io/badge/Platform-Windows%20x64-0078D6.svg)](#local-setup)
-[![Stack: Flutter + Python](https://img.shields.io/badge/Stack-Flutter%20%2B%20Python-02569B.svg)](#architecture)
+[![GitHub Stars](https://img.shields.io/github/stars/abdulmueedlashary-svg/Lashary_FBMarketSuite?style=for-the-badge&logo=github&color=gold)](https://github.com/abdulmueedlashary-svg/Lashary_FBMarketSuite/stargazers)
+[![GitHub Forks](https://img.shields.io/github/forks/abdulmueedlashary-svg/Lashary_FBMarketSuite?style=for-the-badge&logo=github&color=blue)](https://github.com/abdulmueedlashary-svg/Lashary_FBMarketSuite/network/members)
+[![GitHub Last Commit](https://img.shields.io/github/last-commit/abdulmueedlashary-svg/Lashary_FBMarketSuite?style=for-the-badge&logo=git&color=green)](https://github.com/abdulmueedlashary-svg/Lashary_FBMarketSuite/commits/main)
+[![GitHub Commit Activity](https://img.shields.io/github/commit-activity/m/abdulmueedlashary-svg/Lashary_FBMarketSuite?style=for-the-badge&color=purple)](https://github.com/abdulmueedlashary-svg/Lashary_FBMarketSuite/pulse)
+[![GitHub Contributors](https://img.shields.io/github/contributors/abdulmueedlashary-svg/Lashary_FBMarketSuite?style=for-the-badge&color=orange)](https://github.com/abdulmueedlashary-svg/Lashary_FBMarketSuite/graphs/contributors)
+[![GitHub Repo Size](https://img.shields.io/github/repo-size/abdulmueedlashary-svg/Lashary_FBMarketSuite?style=for-the-badge&color=teal)](https://github.com/abdulmueedlashary-svg/Lashary_FBMarketSuite)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](LICENSE)
+[![Platform: Windows x64](https://img.shields.io/badge/Platform-Windows%20x64-0078D6.svg?style=for-the-badge)](#local-setup)
 
 Lashary FBMarketSuite (OmniSeller) is an open-source Windows x64 desktop application built with **Flutter** and **Python** for managing Facebook Marketplace accounts, listing drafts, campaigns, schedules, AI video/listing tools, and browser automation jobs.
 
@@ -36,19 +41,25 @@ Lashary FBMarketSuite (OmniSeller) is an open-source Windows x64 desktop applica
 
 ---
 
-## Visual Showcase
+## Visual Showcase (Latest v2.7 Atelier)
 
-| Dashboard | AI Video Studio |
+| AI Video Studio | Group Suite |
 | --- | --- |
-| ![Dashboard](docs/screenshots/dashboard_dark.png) | ![AI Video Studio](docs/screenshots/ai_video_studio_dark.png) |
+| ![AI Video Studio](docs/screenshots/ai_video_studio_dark.png) | ![Group Suite](docs/screenshots/group_suite_dark.png) |
 
-| Accounts & Profiles | Listing Composer |
+| Telemetry Dashboard | Rental Voice & Automation |
 | --- | --- |
-| ![Accounts](docs/screenshots/accounts_dark.png) | ![Item Listings](docs/screenshots/item_dark.png) |
+| ![Telemetry Dashboard](docs/screenshots/telemetry_dashboard_dark.png) | ![Rental Voice](docs/screenshots/rental_voice_dark.png) |
 
-| Group Suite | Telemetry & Jobs |
-| --- | --- |
-| ![Group Suite](docs/screenshots/group_suite_dark.png) | ![Telemetry Dashboard](docs/screenshots/telemetry_dashboard_dark.png) |
+---
+
+## Live Star Growth & Activity
+
+<p align="center">
+  <a href="https://star-history.com/#abdulmueedlashary-svg/Lashary_FBMarketSuite&Date">
+    <img src="https://api.star-history.com/svg?repos=abdulmueedlashary-svg/Lashary_FBMarketSuite&type=Date" alt="Star History Chart" width="100%" />
+  </a>
+</p>
 
 ---
 
