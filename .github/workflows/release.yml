@@ -44,6 +44,14 @@ jobs:
         run: |
           New-Item -ItemType Directory -Force -Path release_assets | Out-Null
           Compress-Archive -Path "flutter_frontend/build/windows/x64/runner/Release/*" -DestinationPath "release_assets/Lashary-FBMarketSuite-Flutter-win64.zip" -Force
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build MarketDesk UI dist
+        working-directory: rust_app/ui
+        run: |
+          npm ci
+          npm run build
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
         with:

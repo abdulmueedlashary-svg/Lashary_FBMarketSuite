@@ -146,7 +146,7 @@ class _LegalEulaModalState extends State<LegalEulaModal> {
                     ),
                     child: ListView(
                       children: [
-                        _sectionTitle('1. Open-Source MIT License Notice'),
+                        _sectionTitle('1. End User License Agreement (EULA)'),
                         _sectionBody(
                           'Lashary FBMarketSuite (OmniSeller) is open-source software released under the MIT License '
                           'by LASHARY SOFTWARES (Abdul Mueed Lashary). You are free to use, modify, and distribute '

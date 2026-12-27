@@ -45,13 +45,20 @@ jobs:
   rust:
     runs-on: windows-latest
     timeout-minutes: 25
-    defaults:
-      run:
-        working-directory: rust_app
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build MarketDesk UI dist
+        working-directory: rust_app/ui
+        run: |
+          npm ci
+          npm run build
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
         with:
           workspaces: rust_app
-      - run: cargo test --workspace --lib
+      - name: Run Rust workspace tests
+        working-directory: rust_app
+        run: cargo test --workspace --lib
