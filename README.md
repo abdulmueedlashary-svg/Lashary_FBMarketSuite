@@ -1,12 +1,43 @@
 # Lashary FBMarketSuite (OmniSeller v2.7)
 
+<p align="center">
+  <img src="web/product_site/assets/og_banner.jpg" alt="Lashary FBMarketSuite Banner" width="100%" />
+</p>
+
 **Developed & Maintained by [LASHARY SOFTWARES](https://github.com/abdulmueedlashary-svg/Lashary_FBMarketSuite) — Abdul Mueed Lashary**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Platform: Windows x64](https://img.shields.io/badge/Platform-Windows%20x64-0078D6.svg)](#local-setup)
+[![Stack: Flutter + Python](https://img.shields.io/badge/Stack-Flutter%20%2B%20Python-02569B.svg)](#architecture)
 
-Lashary FBMarketSuite (OmniSeller) is an open-source Windows x64 desktop application built with Flutter and Python for managing Facebook Marketplace accounts, listing drafts, campaigns, schedules, AI video/listing tools, and browser automation jobs.
+Lashary FBMarketSuite (OmniSeller) is an open-source Windows x64 desktop application built with **Flutter** and **Python** for managing Facebook Marketplace accounts, listing drafts, campaigns, schedules, AI video/listing tools, and browser automation jobs.
 
 > Licensed under the [MIT License](LICENSE). You are free to use, modify, and distribute this software with attribution to **LASHARY SOFTWARES (Abdul Mueed Lashary)**.
+
+---
+
+## Visual Showcase
+
+| Dashboard | AI Video Studio |
+| --- | --- |
+| ![Dashboard](docs/screenshots/dashboard_dark.png) | ![AI Video Studio](docs/screenshots/ai_video_studio_dark.png) |
+
+| Accounts & Profiles | Listing Composer |
+| --- | --- |
+| ![Accounts](docs/screenshots/accounts_dark.png) | ![Item Listings](docs/screenshots/item_dark.png) |
+
+| Group Suite | Telemetry & Jobs |
+| --- | --- |
+| ![Group Suite](docs/screenshots/group_suite_dark.png) | ![Telemetry Dashboard](docs/screenshots/telemetry_dashboard_dark.png) |
+
+---
+
+## The Journey
+
+1. **OmniSeller 2.0.1 — Foundation**: Started as a Windows desktop automation suite built around Python, Playwright browser profiles, SQLite WAL storage, and DPAPI-secured local sessions.
+2. **Qt/QML to Flutter Migration**: Rebuilt the entire desktop experience into a modern **Flutter 3.47** Windows frontend communicating over a token-authenticated `127.0.0.1` loopback IPC sidecar.
+3. **Atelier v2.7 — Full Suite**: Expanded with the **AI Video Studio**, **Group Suite**, **Client Hunting & Ghosting Radars**, **Lead Recovery**, **Telemetry Dashboard**, and **Inno Setup** Windows packaging.
+4. **Open Source Release (MIT)**: Released publicly by **LASHARY SOFTWARES (Abdul Mueed Lashary)** so developers and sellers can inspect, run, customize, and contribute freely.
 
 ## Architecture
 
