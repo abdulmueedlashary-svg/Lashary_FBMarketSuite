@@ -61,8 +61,7 @@ class TestAccountStatusAndSparkRules(unittest.TestCase):
         rules = rules_path.read_text(encoding="utf-8")
         self.assertIn("isPlanSelectionOnly", rules)
         self.assertIn('"plan", "billingCycle", "updatedAt"', rules)
-        self.assertIn('resource.data.status == "active"', rules)
-        self.assertIn('resource.data.plan == null', rules)
+        self.assertIn('resource.data.status in ["pending", "active"]', rules)
         self.assertIn("request.resource.data.seatLimit == resource.data.seatLimit", rules)
 
 

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security Vulnerability
+    url: https://github.com/abdulmueedlashary-svg/Lashary_FBMarketSuite/security/policy
+    about: Please report security issues privately instead of opening a public issue.
+  - name: Setup & Documentation
+    url: https://github.com/abdulmueedlashary-svg/Lashary_FBMarketSuite#local-setup
+    about: Check the README setup guide before opening a support issue.

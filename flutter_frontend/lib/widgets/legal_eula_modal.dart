@@ -146,12 +146,11 @@ class _LegalEulaModalState extends State<LegalEulaModal> {
                     ),
                     child: ListView(
                       children: [
-                        _sectionTitle('1. End User License Agreement (EULA)'),
+                        _sectionTitle('1. Open-Source MIT License Notice'),
                         _sectionBody(
-                          'OmniSeller is proprietary commercial software licensed by Lashary Softwares. '
-                          'Your subscription grants a non-exclusive license to operate automation runners '
-                          'on your subscribed cryptographic hardware seats (1 to 15 PCs). Reverse engineering, '
-                          'cracking, unauthorized redistribution, or sub-licensing is strictly prohibited.',
+                          'Lashary FBMarketSuite (OmniSeller) is open-source software released under the MIT License '
+                          'by LASHARY SOFTWARES (Abdul Mueed Lashary). You are free to use, modify, and distribute '
+                          'this software in accordance with the MIT License and with attribution to LASHARY SOFTWARES.',
                           textSecondary,
                         ),
                         const SizedBox(height: 14),

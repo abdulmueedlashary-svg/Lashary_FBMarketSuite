@@ -6,6 +6,8 @@
 
 **Developed & Maintained by [LASHARY SOFTWARES](https://github.com/abdulmueedlashary-svg/Lashary_FBMarketSuite) — Abdul Mueed Lashary**
 
+[![CI](https://img.shields.io/github/actions/workflow/status/abdulmueedlashary-svg/Lashary_FBMarketSuite/ci.yml?branch=main&style=for-the-badge&logo=githubactions&label=CI)](https://github.com/abdulmueedlashary-svg/Lashary_FBMarketSuite/actions/workflows/ci.yml)
+[![GitHub Release](https://img.shields.io/github/v/release/abdulmueedlashary-svg/Lashary_FBMarketSuite?style=for-the-badge&logo=github&color=blueviolet)](https://github.com/abdulmueedlashary-svg/Lashary_FBMarketSuite/releases)
 [![GitHub Stars](https://img.shields.io/github/stars/abdulmueedlashary-svg/Lashary_FBMarketSuite?style=for-the-badge&logo=github&color=gold)](https://github.com/abdulmueedlashary-svg/Lashary_FBMarketSuite/stargazers)
 [![GitHub Forks](https://img.shields.io/github/forks/abdulmueedlashary-svg/Lashary_FBMarketSuite?style=for-the-badge&logo=github&color=blue)](https://github.com/abdulmueedlashary-svg/Lashary_FBMarketSuite/network/members)
 [![GitHub Last Commit](https://img.shields.io/github/last-commit/abdulmueedlashary-svg/Lashary_FBMarketSuite?style=for-the-badge&logo=git&color=green)](https://github.com/abdulmueedlashary-svg/Lashary_FBMarketSuite/commits/main)
@@ -73,6 +75,15 @@ Lashary FBMarketSuite (OmniSeller) is an open-source Windows x64 desktop applica
 4. **Open Source Release (MIT)**: Released publicly by **LASHARY SOFTWARES (Abdul Mueed Lashary)** so developers and sellers can inspect, run, customize, and contribute freely.
 
 ## Architecture
+
+```mermaid
+flowchart LR
+  UI["Flutter Desktop UI / MarketDesk (Rust + Tauri)"] -->|Loopback HTTP + SSE + Bearer Token| IPC["Python Sidecar (IPC / Automation Controller)"]
+  IPC --> Auto["Playwright / CDP Workflows"]
+  IPC --> DB["SQLite (WAL) + Windows DPAPI"]
+  IPC --> Video["AI Video Studio & FFmpeg"]
+  UI -.->|Optional Cloud Sync| FB["Firebase Auth / Firestore"]
+```
 
 | Path | Responsibility |
 | --- | --- |
@@ -142,9 +153,17 @@ The script builds `dist/OmniSeller/` and invokes the installer build. Only the a
 
 The [acquisition review](docs/ACQUISITION_REVIEW.md) records verification results, security review scope, open release checks, and the file inventory.
 
+## Releases & Packages
+
+- **GitHub Releases**: Download prebuilt Python wheels (`.whl`), source tarballs, and Windows desktop/MarketDesk bundles from the [Releases](https://github.com/abdulmueedlashary-svg/Lashary_FBMarketSuite/releases) page.
+- **GitHub Container Package (`ghcr.io`)**:
+  ```powershell
+  docker pull ghcr.io/abdulmueedlashary-svg/lashary-fbmarketsuite:latest
+  ```
+
 ## Contributing
 
-Contributions, issues, and feature requests are welcome! See [CONTRIBUTORS.md](CONTRIBUTORS.md) for current maintainers and contributors.
+Contributions, issues, and feature requests are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), [CHANGELOG.md](CHANGELOG.md), and [SECURITY.md](SECURITY.md).
 
 1. Fork the repository
 2. Create your feature branch (`git checkout -b feat/my-feature`)

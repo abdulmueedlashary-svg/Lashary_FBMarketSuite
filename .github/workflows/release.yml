@@ -1,0 +1,121 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  packages: write
+
+jobs:
+  build-python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --upgrade pip build
+      - run: python -m build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: python-dist
+          path: dist/*
+
+  build-windows:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.47.1'
+          cache: true
+      - name: Build Flutter Windows Release
+        working-directory: flutter_frontend
+        run: |
+          flutter pub get --enforce-lockfile
+          flutter build windows --release
+      - name: Package Flutter Windows Release
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path release_assets | Out-Null
+          Compress-Archive -Path "flutter_frontend/build/windows/x64/runner/Release/*" -DestinationPath "release_assets/Lashary-FBMarketSuite-Flutter-win64.zip" -Force
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: rust_app
+      - name: Build MarketDesk Rust Workspace
+        working-directory: rust_app
+        run: cargo build --release --workspace
+      - name: Package MarketDesk Rust Binaries
+        shell: pwsh
+        run: |
+          $rustOut = "release_assets/marketdesk_rust"
+          New-Item -ItemType Directory -Force -Path $rustOut | Out-Null
+          Copy-Item "rust_app/target/release/*.exe" -Destination $rustOut -ErrorAction SilentlyContinue
+          if (Test-Path "$rustOut/*.exe") {
+            Compress-Archive -Path "$rustOut/*" -DestinationPath "release_assets/MarketDesk-Rust-win64.zip" -Force
+          }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-dist
+          path: release_assets/*.zip
+
+  publish-package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Extract tag and lowercase repo
+        id: meta
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          if [[ "$GITHUB_EVENT_NAME" == "workflow_dispatch" ]]; then
+            TAG="v2.7.0"
+          fi
+          REPO=$(echo "${{ github.repository }}" | tr '[:upper:]' '[:lower:]')
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "image=ghcr.io/$REPO" >> "$GITHUB_OUTPUT"
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: |
+            ${{ steps.meta.outputs.image }}:${{ steps.meta.outputs.tag }}
+            ${{ steps.meta.outputs.image }}:latest
+
+  create-release:
+    needs: [build-python, build-windows, publish-package]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+      - name: Prepare Release Assets & Checksums
+        run: |
+          mkdir -p upload
+          find artifacts -type f -exec cp {} upload/ \;
+          (cd upload && sha256sum * > SHA256SUMS.txt)
+          ls -lh upload
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          body: |
+            ## Lashary FBMarketSuite (${{ github.ref_name }})
+            **Developed by LASHARY SOFTWARES (Abdul Mueed Lashary)** — MIT Licensed
+
+            ### Install & Run
+            - **Python Package**: `pip install lashary_fbmarketsuite-*.whl`
+            - **Docker / GHCR Package**: `docker pull ghcr.io/abdulmueedlashary-svg/lashary_fbmarketsuite:latest`
+            - **Windows Portable**: Download the `.zip` bundles below and verify with `SHA256SUMS.txt`.
+          files: upload/*

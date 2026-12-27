@@ -1,6 +1,6 @@
-MARKETDESK — THIRD-PARTY OPEN-SOURCE SOFTWARE NOTICES
-Copyright (c) 2026 Lashary Softwares (Abdul Mueed Lashary & Aswad Ammar Lashary).
-All rights reserved for MarketDesk proprietary source code, branding, and assets.
+MARKETDESK / LASHARY FBMARKETSUITE — THIRD-PARTY OPEN-SOURCE SOFTWARE NOTICES
+Copyright (c) 2026 LASHARY SOFTWARES (Abdul Mueed Lashary).
+Licensed under the MIT License (see LICENSE).
 
 This product incorporates or interacts with the following third-party open-source components.
 Full license texts are provided below where required by license terms.
@@ -16,8 +16,8 @@ The following unmodified libraries are licensed under the Mozilla Public License
 - option-ext (v0.2.0) — https://github.com/soc/option-ext
 - selectors (v0.41.0) — https://github.com/servo/stylo
 
-Under MPL-2.0 Section 3.3, these unmodified components are combined with proprietary
-code as a Larger Work. Source code for each MPL-2.0 component is publicly available
+Under MPL-2.0 Section 3.3, these unmodified components are combined with the
+MIT-licensed Larger Work. Source code for each MPL-2.0 component is publicly available
 at the upstream URLs listed above and upon request from Lashary Softwares.
 Full MPL-2.0 text: https://www.mozilla.org/en-US/MPL/2.0/
 

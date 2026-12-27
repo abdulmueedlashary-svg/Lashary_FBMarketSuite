@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "lashary-fbmarketsuite"
-version = "2.0.1"
-description = "Professional Windows desktop suite for Facebook Marketplace listing workflows and account organization."
+version = "2.7.0"
+description = "Open-source Windows desktop suite for Facebook Marketplace automation and MarketDesk workflows by LASHARY SOFTWARES (Abdul Mueed Lashary)."
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
@@ -18,12 +18,17 @@ dependencies = [
     "edge-tts>=7.2.0",
     "psutil>=6.1.0",
 ]
-license = {text = "Proprietary"}
+license = {text = "MIT"}
 authors = [
-    {name = "Abdul Mueed Lashary", email = "abdulmueedlashary@gmail.com"},
-    {name = "Aswad Ammar Lashary", email = "abdulmueedlashary@gmail.com"}
+    {name = "Abdul Mueed Lashary (LASHARY SOFTWARES)", email = "abdulmueedlashary@gmail.com"}
 ]
-keywords = ["facebook-marketplace", "desktop-automation", "marketplace-suite"]
+keywords = ["facebook-marketplace", "desktop-automation", "marketplace-suite", "flutter", "rust", "tauri"]
+
+[project.urls]
+Homepage = "https://github.com/abdulmueedlashary-svg/Lashary_FBMarketSuite"
+Repository = "https://github.com/abdulmueedlashary-svg/Lashary_FBMarketSuite"
+Issues = "https://github.com/abdulmueedlashary-svg/Lashary_FBMarketSuite/issues"
+Changelog = "https://github.com/abdulmueedlashary-svg/Lashary_FBMarketSuite/blob/main/CHANGELOG.md"
 
 [project.optional-dependencies]
 legacy-ui = ["PySide6>=6.6.0"]
@@ -38,7 +43,6 @@ testpaths = ["tests"]
 python_files = ["test_*.py"]
 python_classes = ["Test*"]
 python_functions = ["test_*"]
-addopts = "--basetemp=build/pytest_tmp"
 
 [tool.setuptools.package-data]
 fbmarketsuite = [
