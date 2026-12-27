@@ -44,7 +44,7 @@ regex = "1"
 chrono = { version = "0.4", features = ["serde"] }
 uuid = { version = "1", features = ["v4"] }
 rand = "0.9"
-walkdir = "2"
+walkdir = "3"
 url = "2"
 urlencoding = "2"
 zeroize = "1"
