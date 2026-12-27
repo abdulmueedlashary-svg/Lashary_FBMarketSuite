@@ -1,0 +1,60 @@
+{
+  "version": "2026.4",
+  "campaignId": "marketdesk-v24-launch",
+  "bannerBadge": "FLASH DROP • 20% OFF — Go Rs. 999/mo",
+  "headline": "24-Hour Launch Drop — Go, Pro, Pro+ & Max Up to 50% OFF",
+  "subheadline": "Start on Go at Rs. 999/mo today, or unlock Creator Studio, 24/7 Auto-Inbox & 6-Platform Autopilot on Pro, Pro+, and Max.",
+  "defaultDiscountPercent": 20,
+  "maxDiscountPercent": 50,
+  "starterFlashPricePkr": 999,
+  "starterFlashPriceUsd": 5,
+  "durationHours": 24,
+  "promos": [
+    {
+      "code": "FLASH20",
+      "discountPercent": 20,
+      "label": "24h Launch Flash Drop (Go Rs. 999/mo)",
+      "starterMonthlyOverridePkr": 999
+    },
+    {
+      "code": "VIP35",
+      "discountPercent": 35,
+      "label": "Creator VIP 35% OFF",
+      "starterMonthlyOverridePkr": 849
+    },
+    {
+      "code": "PRO35",
+      "discountPercent": 35,
+      "label": "Creator Growth 35% OFF",
+      "starterMonthlyOverridePkr": 849
+    },
+    {
+      "code": "AGENCY40",
+      "discountPercent": 40,
+      "label": "Studio & Agency 40% OFF",
+      "starterMonthlyOverridePkr": 799
+    },
+    {
+      "code": "SWITCH50",
+      "discountPercent": 50,
+      "label": "Competitor Switcher 50% OFF",
+      "starterMonthlyOverridePkr": 699
+    },
+    {
+      "code": "FIRST50",
+      "discountPercent": 50,
+      "label": "Founding Member 50% OFF",
+      "starterMonthlyOverridePkr": 699
+    }
+  ],
+  "emailCohorts": [
+    {
+      "emailSha256": "",
+      "domain": "lasharysoftwares.online",
+      "discountPercent": 50,
+      "label": "Lashary Partner Tier (50% OFF)",
+      "tierTag": "PARTNER-50"
+    }
+  ],
+  "planOverridesPkr": {}
+}

@@ -1,0 +1,2 @@
+# Install the desktop sidecar and the full regression suite.
+-e .[test]

@@ -1,0 +1,1281 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html b:css='false' b:responsive='true' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+<head>
+  <b:include data='blog' name='all-head-content'/>
+  <title>Lashary Softwares &#8212; Secure Admin Dashboard</title>
+  <meta content='width=device-width, initial-scale=1.0' name='viewport'/>
+  <link href='https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap' rel='stylesheet'/>
+  
+  <b:skin><![CDATA[
+    /* ==========================================================================
+       LASHARY SOFTWARES — ULTRA-CLEAN SECURE ADMIN DASHBOARD (SUPER EASY UI)
+       ========================================================================== */
+    :root {
+      --bg-dark: #07090E;
+      --bg-card: #0F172A;
+      --bg-card-hover: #1E293B;
+      --border-color: #1E293B;
+      --border-bright: #334155;
+      --primary-blue: #38BDF8;
+      --primary-purple: #8B5CF6;
+      --primary-glow: rgba(56, 189, 248, 0.25);
+      --accent-green: #10B981;
+      --accent-green-bg: rgba(16, 185, 129, 0.15);
+      --accent-amber: #F59E0B;
+      --accent-amber-bg: rgba(245, 158, 11, 0.15);
+      --accent-red: #EF4444;
+      --accent-red-bg: rgba(239, 68, 68, 0.15);
+      --text-main: #F8FAFC;
+      --text-secondary: #CBD5E1;
+      --text-muted: #64748B;
+      --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: var(--font-family); }
+    html, body { background-color: #07090E !important; color: #F8FAFC !important; line-height: 1.6; min-height: 100vh; font-family: 'Inter', sans-serif; }
+    a { color: #38BDF8; text-decoration: none; transition: all 0.2s ease; }
+    a:hover { color: #7DD3FC; text-decoration: underline; }
+
+    /* Top Navigation Bar */
+    .topnav { background-color: #0F172A; border-bottom: 1px solid #1E293B; position: sticky; top: 0; z-index: 1000; padding: 0 24px; }
+    .topnav-inner { max-width: 1320px; margin: 0 auto; height: 64px; display: flex; align-items: center; justify-content: space-between; }
+    .brand-logo { display: flex; align-items: center; gap: 10px; font-size: 19px; font-weight: 800; color: #F8FAFC; letter-spacing: -0.5px; }
+    .brand-badge { background: linear-gradient(135deg, #0284C7, #2563EB); color: #FFF; font-size: 10px; font-weight: 800; padding: 2px 8px; border-radius: 20px; text-transform: uppercase; letter-spacing: 0.5px; }
+    .nav-links { display: flex; gap: 14px; list-style: none; align-items: center; }
+
+    /* Layout & Cards */
+    .app-container { max-width: 1320px; margin: 28px auto; padding: 0 24px; }
+    .hero-banner { background: linear-gradient(135deg, #0F172A, #1E293B); border: 1px solid #334155; border-radius: 16px; padding: 24px 28px; margin-bottom: 24px; position: relative; overflow: hidden; }
+    .hero-banner::after { content: ''; position: absolute; top: -50%; right: -20%; width: 300px; height: 300px; background: radial-gradient(circle, rgba(56, 189, 248, 0.25) 0%, transparent 70%); pointer-events: none; }
+    .hero-title { font-size: 22px; font-weight: 800; color: #F8FAFC; margin-bottom: 4px; }
+    .hero-subtitle { font-size: 13px; color: #CBD5E1; max-width: 750px; }
+
+    .admin-card { background-color: #0F172A; border: 1px solid #1E293B; border-radius: 14px; padding: 22px 24px; margin-bottom: 24px; box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5); }
+    .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid #1E293B; }
+    .card-title { font-size: 16px; font-weight: 700; color: #F8FAFC; display: flex; align-items: center; gap: 10px; }
+
+    /* Form Controls */
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 16px; }
+    .input-group { display: flex; flex-direction: column; gap: 6px; }
+    .input-label { font-size: 12px; font-weight: 600; color: #CBD5E1; text-transform: uppercase; letter-spacing: 0.5px; }
+    input[type='text'], input[type='password'], input[type='number'], select { background-color: #07090E !important; border: 1px solid #334155 !important; border-radius: 8px !important; padding: 10px 14px !important; color: #F8FAFC !important; font-size: 13px !important; outline: none; transition: border 0.2s ease; width: 100%; }
+    input[type='text']:focus, input[type='password']:focus, input[type='number']:focus, select:focus { border-color: #38BDF8 !important; box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.25) !important; }
+
+    /* Buttons */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 14px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.2s ease; border: none; }
+    .btn-primary { background: linear-gradient(135deg, #0284C7, #2563EB) !important; color: #FFF !important; box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3); }
+    .btn-primary:hover { opacity: 0.95; transform: translateY(-1px); }
+    .btn-purple { background: linear-gradient(135deg, #7C3AED, #4F46E5) !important; color: #FFF !important; }
+    .btn-purple:hover { opacity: 0.95; transform: translateY(-1px); }
+    .btn-sync { background: linear-gradient(135deg, #10B981, #059669) !important; color: #FFF !important; font-weight: 700; }
+    .btn-sync:hover { opacity: 0.95; transform: translateY(-1px); }
+    .btn-demo { background-color: rgba(16, 185, 129, 0.15) !important; border: 1px solid #10B981 !important; color: #10B981 !important; }
+    .btn-demo:hover { background-color: rgba(16, 185, 129, 0.3) !important; }
+    .btn-danger { background-color: rgba(239, 68, 68, 0.15) !important; border: 1px solid #EF4444 !important; color: #EF4444 !important; }
+    .btn-danger:hover { background-color: rgba(239, 68, 68, 0.3) !important; }
+
+    /* Data Tables */
+    .table-wrapper { overflow-x: auto; margin-top: 10px; border: 1px solid #1E293B; border-radius: 10px; }
+    table { width: 100%; border-collapse: collapse; text-align: left; background-color: #0F172A; }
+    th { background-color: #07090E; padding: 12px 14px; font-size: 11px; font-weight: 700; color: #64748B; text-transform: uppercase; letter-spacing: 0.5px; border-bottom: 1px solid #1E293B; }
+    td { padding: 12px 14px; font-size: 13px; border-bottom: 1px solid #1E293B; color: #CBD5E1; }
+    tr:hover { background-color: #1E293B; }
+
+    /* Badges */
+    .status-badge { display: inline-block; padding: 3px 10px; border-radius: 12px; font-size: 11px; font-weight: 700; text-transform: uppercase; }
+    .status-active { background-color: rgba(16, 185, 129, 0.15); color: #10B981; border: 1px solid #10B981; }
+    .status-pending { background-color: rgba(245, 158, 11, 0.15); color: #F59E0B; border: 1px solid #F59E0B; }
+    .status-expired { background-color: rgba(239, 68, 68, 0.15); color: #EF4444; border: 1px solid #EF4444; }
+    .status-suspended { background-color: rgba(239, 68, 68, 0.15); color: #EF4444; border: 1px solid #EF4444; }
+
+    .actions-grid { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    /* Modal Backdrop & Content */
+    .modal-backdrop { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background-color: rgba(7, 9, 14, 0.85); backdrop-filter: blur(8px); display: none; justify-content: center; align-items: center; z-index: 9999; }
+    .modal-content { background-color: #0F172A; border: 1px solid #334155; border-radius: 16px; width: 100%; max-width: 560px; padding: 28px; box-shadow: 0 20px 40px rgba(0,0,0,0.6); max-height: 90vh; overflow-y: auto; }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid #1E293B; }
+    .modal-title { font-size: 18px; font-weight: 800; color: #38BDF8; }
+    .modal-close { background: none; border: none; color: #64748B; font-size: 20px; cursor: pointer; }
+    .modal-close:hover { color: #F8FAFC; }
+    .modal-body { display: flex; flex-direction: column; gap: 14px; margin-bottom: 20px; }
+
+    /* Login Screen Overlay */
+    .login-overlay { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background-color: #07090E; display: flex; justify-content: center; align-items: center; z-index: 10000; }
+    .login-card { background-color: #0F172A; border: 1px solid #334155; border-radius: 20px; width: 100%; max-width: 420px; padding: 36px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7); text-align: center; }
+    .login-title { font-size: 22px; font-weight: 800; color: #F8FAFC; margin-bottom: 6px; }
+    .login-subtitle { font-size: 13px; color: #64748B; margin-bottom: 24px; }
+
+    /* Loading Pulse Spinner */
+    @keyframes pulseSpin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    .spinner-icon { display: inline-block; width: 14px; height: 14px; border: 2px solid rgba(255,255,255,0.3); border-radius: 50%; border-top-color: #FFF; animation: pulseSpin 0.8s linear infinite; }
+
+    .app-footer { margin-top: 48px; padding: 32px 24px; border-top: 1px solid #1E293B; text-align: center; color: #64748B; font-size: 13px; }
+  ]]></b:skin>
+</head>
+<body>
+
+  <!-- ADMIN LOGIN OVERLAY SCREEN -->
+  <div class='login-overlay' id='login-screen'>
+    <div class='login-card'>
+      <div style='font-size: 36px; margin-bottom: 8px;'>🔒</div>
+      <div class='login-title'>Admin Portal Login</div>
+      <div class='login-subtitle'>OmniSeller &#8212; Central Admin Management (Lashary Softwares)</div>
+      <form onsubmit='submitAdminLogin(); return false;'>
+        <div style='display: flex; flex-direction: column; gap: 14px; text-align: left;'>
+          <div class='input-group'>
+            <label class='input-label'>Admin Email Address</label>
+            <input id='login-email' placeholder='admin@domain.com' type='text'/>
+          </div>
+          <div class='input-group'>
+            <label class='input-label'>Admin Password</label>
+            <input id='login-pass' placeholder='••••••••••••' type='password'/>
+          </div>
+          <div id='login-error' style='color: #EF4444; font-size: 12px; font-weight: 600; display: none; text-align: center;'>&#9888;&#65039; Invalid email or password. Access Denied.</div>
+          <button class='btn btn-primary' id='login-btn' style='padding: 12px; font-size: 14px; margin-top: 6px; width: 100%;' type='submit'>Unlock Dashboard</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- DASHBOARD CONTENT (HIDDEN UNTIL LOGGED IN) -->
+  <div id='dashboard-content' style='display: none;'>
+    
+    <!-- TOP NAVIGATION BAR -->
+    <div class='topnav'>
+      <div class='topnav-inner'>
+        <div class='brand-logo'>
+          <span>&#9889; Lashary Softwares</span>
+          <span class='brand-badge'>Admin Portal</span>
+        </div>
+        <ul class='nav-links'>
+          <li><span id='admin-status' style='font-size: 12px; font-weight: 700; color: #10B981;'>&#9679; Firebase Online</span></li>
+          <li><button class='btn btn-sync' onclick='loadUsers()'>&#8635; Refresh</button></li>
+          <li><button class='btn btn-danger' onclick='adminLogout()'>Logout</button></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- MAIN CONTAINER -->
+    <div class='app-container'>
+      
+      <div class='hero-banner'>
+        <div class='hero-title'>OmniSeller &#8212; Central Admin Control Panel</div>
+        <div class='hero-subtitle'>Real-time customer account management, instant 12h/24h free demo activations, monthly/annual plan approvals, and PC hardware seat control.</div>
+      </div>
+
+      <!-- SECTION 1: RECENT PENDING ACTIVATION REQUESTS -->
+      <div class='admin-card'>
+        <div class='card-header'>
+          <div class='card-title'>&#9889; Recent Pending Activation Requests</div>
+          <button class='btn btn-purple' onclick='scrollToElement(&apos;section-all-users&apos;)'>📋 Manage All Users</button>
+        </div>
+        <div class='table-wrapper'>
+          <table>
+            <thead>
+              <tr>
+                <th>User Name</th>
+                <th>Email Address</th>
+                <th>Account ID</th>
+                <th>Plan &amp; Cycle</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id='pending-table-body'>
+              <tr>
+                <td colspan='6' style='text-align: center; color: #64748B; padding: 24px;'>
+                  Connecting to Firestore live database...
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- SECTION 2: APPROVED HARDWARE DEVICE SEATS -->
+      <div class='admin-card'>
+        <div class='card-header'>
+          <div class='card-title'>💻 Approved Hardware Device Seats</div>
+        </div>
+        <div class='table-wrapper'>
+          <table>
+            <thead>
+              <tr>
+                <th>User Name &amp; Email</th>
+                <th>Account ID</th>
+                <th>Plan Limit</th>
+                <th>Approved Hardware Device IDs</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id='device-table-body'>
+              <tr>
+                <td colspan='5' style='text-align: center; color: #64748B; padding: 24px;'>
+                  Loading device authorizations...
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- SECTION 3: REALTIME FIREBASE USER CONTROL -->
+      <div class='admin-card' id='section-all-users'>
+        <div class='card-header'>
+          <div class='card-title'>👥 Realtime Firebase User Control</div>
+        </div>
+        <div class='form-grid' style='margin-bottom: 12px;'>
+          <input id='search-input' onkeyup='filterUsers()' placeholder='Search by name, email, account ID (ACC-), or Device ID (LFM-)...' type='text'/>
+        </div>
+        <div class='table-wrapper'>
+          <table>
+            <thead>
+              <tr>
+                <th>Account ID</th>
+                <th>User Name</th>
+                <th>Email</th>
+                <th>Plan &amp; Seats</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id='user-table-body'>
+              <tr>
+                <td colspan='6' style='text-align: center; color: #64748B; padding: 24px;'>
+                  Fetching live user documents...
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- EDIT & DEVICE APPROVAL MODAL -->
+    <div class='modal-backdrop' id='auth-modal'>
+      <div class='modal-content'>
+        <div class='modal-header'>
+          <div class='modal-title'>&#9999;&#65039; Edit &amp; Activate Customer Account</div>
+          <button class='modal-close' onclick='closeAuthModal()'>&#215;</button>
+        </div>
+        <div class='modal-body'>
+          <div style='background: #07090E; padding: 12px 14px; border-radius: 8px; border: 1px solid #1E293B;'>
+            <strong id='modal-user-name' style='font-size: 15px; color: #F8FAFC;'>Customer Name</strong><br/>
+            <span id='modal-user-email' style='font-size: 12px; color: #64748B;'>email@example.com</span><br/>
+            <span id='modal-user-accid' style='font-size: 12px; color: #38BDF8; font-weight: 700;'>Account ID: ACC-00000000</span>
+          </div>
+          <div class='input-group'>
+            <label class='input-label'>Customer PC Device ID (authorizedDeviceIds)</label>
+            <input id='modal-device-id' placeholder='Paste customer Device ID here (e.g. LFM-27DE178BD934E893)...' type='text'/>
+          </div>
+          <div class='form-grid' style='margin-bottom: 0;'>
+            <div class='input-group'>
+              <label class='input-label'>Account Status</label>
+              <select id='modal-status-choice'>
+                <option value='active'>active (Approved)</option>
+                <option value='pending'>pending (Pending Approval)</option>
+                <option value='suspended'>suspended (Blocked)</option>
+                <option value='expired'>expired</option>
+              </select>
+            </div>
+            <div class='input-group'>
+              <label class='input-label'>Approved Seat Limit (<span id='current-seats-tag' style='color: #38BDF8;'>0 Seats</span>)</label>
+              <select id='modal-seat-choice' onchange='onSeatChoiceChanged()'>
+                <option value='1'>1 PC Seat</option>
+                <option value='2'>2 PC Seats</option>
+                <option value='3'>3 PC Seats</option>
+                <option value='4'>4 PC Seats</option>
+                <option value='5'>5 PC Seats</option>
+                <option value='6'>6 PC Seats</option>
+                <option value='7'>7 PC Seats</option>
+                <option value='8'>8 PC Seats</option>
+                <option value='9'>9 PC Seats</option>
+                <option value='10'>10 PC Seats</option>
+                <option value='custom'>Custom Seats (Enter Below)</option>
+              </select>
+            </div>
+          </div>
+          <div class='input-group' id='custom-seat-group' style='display: none;'>
+            <label class='input-label'>Enter Custom Seat Count</label>
+            <input id='modal-custom-seats' placeholder='e.g. 15' type='number'/>
+          </div>
+          <div class='form-grid' style='margin-bottom: 0;'>
+            <div class='input-group'>
+              <label class='input-label'>Billing Cycle</label>
+              <select id='modal-cycle-choice' onchange='onCycleChanged()'>
+                <option value='monthly'>monthly</option>
+                <option value='annual'>annual</option>
+                <option value='demo_24h'>demo_24h (24 Hours)</option>
+                <option value='demo_12h'>demo_12h (12 Hours)</option>
+              </select>
+            </div>
+            <div class='input-group'>
+              <label class='input-label'>Subscription Plan Name</label>
+              <input id='modal-plan-name' type='text' value='Solo'/>
+            </div>
+          </div>
+          <div class='input-group'>
+            <label class='input-label'>Quick Expiration Presets</label>
+            <div style='display: flex; gap: 8px; flex-wrap: wrap;'>
+              <button class='btn btn-demo' onclick='setPresetExpiration(24, &apos;hours&apos;)'>&#9889; 24h Demo</button>
+              <button class='btn btn-demo' onclick='setPresetExpiration(12, &apos;hours&apos;)'>&#9889; 12h Demo</button>
+              <button class='btn btn-primary' onclick='setPresetExpiration(30, &apos;days&apos;)'>30 Days (1 Month)</button>
+              <button class='btn btn-primary' onclick='setPresetExpiration(365, &apos;days&apos;)'>365 Days (1 Year)</button>
+            </div>
+          </div>
+          <div class='input-group'>
+            <label class='input-label'>Expiration ISO Timestamp (expiresAt)</label>
+            <input id='modal-expires-at' placeholder='YYYY-MM-DDTHH:MM:SSZ' type='text'/>
+          </div>
+        </div>
+        <div style='display: flex; gap: 10px; justify-content: flex-end;'>
+          <button class='btn' onclick='closeAuthModal()' style='background: #1E293B; color: #F8FAFC;'>Cancel</button>
+          <button class='btn btn-sync' id='save-btn' onclick='submitDeviceActivation()'>💾 Save &amp; Push to Firebase</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class='app-footer'>
+      <p>&#169; 2026 Lashary Softwares. Official Admin Control Panel for FBMarketSuite. Developed by Abdul Mueed Lashary &amp; Aswad Ammar Lashary.</p>
+    </div>
+
+  </div>
+
+  <!-- HIDDEN SECTION REQUIRED BY BLOGGER LAYOUT COMPILER -->
+  <div style='display:none;'>
+    <b:section class='main' id='main' showaddelement='no'>
+      <b:widget id='Blog1' locked='true' title='Blog Posts' type='Blog' version='1'>
+        <b:widget-settings>
+          <b:widget-setting name='showDateHeader'>true</b:widget-setting>
+          <b:widget-setting name='style.textcolor'>#ffffff</b:widget-setting>
+          <b:widget-setting name='showShareButtons'>false</b:widget-setting>
+          <b:widget-setting name='showCommentLink'>true</b:widget-setting>
+          <b:widget-setting name='style.urlcolor'>#ffffff</b:widget-setting>
+          <b:widget-setting name='showAuthor'>true</b:widget-setting>
+          <b:widget-setting name='style.linkcolor'>#ffffff</b:widget-setting>
+          <b:widget-setting name='style.unittype'>TextAndImage</b:widget-setting>
+          <b:widget-setting name='style.bgcolor'>#ffffff</b:widget-setting>
+          <b:widget-setting name='reactionsLabel'/>
+          <b:widget-setting name='showAuthorProfile'>false</b:widget-setting>
+          <b:widget-setting name='style.layout'>1x1</b:widget-setting>
+          <b:widget-setting name='showLabels'>true</b:widget-setting>
+          <b:widget-setting name='showLocation'>true</b:widget-setting>
+          <b:widget-setting name='showTimestamp'>true</b:widget-setting>
+          <b:widget-setting name='postsPerAd'>1</b:widget-setting>
+          <b:widget-setting name='showBacklinks'>false</b:widget-setting>
+          <b:widget-setting name='style.bordercolor'>#ffffff</b:widget-setting>
+          <b:widget-setting name='showInlineAds'>false</b:widget-setting>
+          <b:widget-setting name='showReactions'>false</b:widget-setting>
+        </b:widget-settings>
+        <b:includable id='main'/>
+        <b:includable id='backlinkDeleteIcon' var='backlink'/>
+        <b:includable id='backlinks' var='post'/>
+        <b:includable id='comment-form' var='post'>
+  <div class='comment-form'>
+    <a name='comment-form'/>
+    <b:if cond='data:mobile'>
+      <h4 id='comment-post-message'>
+        <a expr:id='data:widget.instanceId + &quot;_comment-editor-toggle-link&quot;' href='javascript:void(0)'><data:postCommentMsg/></a></h4>
+      <p><data:blogCommentMessage/></p>
+      <data:blogTeamBlogMessage/>
+      <a expr:href='data:post.commentFormIframeSrc' id='comment-editor-src'/>
+      <iframe allowtransparency='true' class='blogger-iframe-colorize blogger-comment-from-post' expr:height='data:cmtIframeInitialHeight' frameborder='0' id='comment-editor' name='comment-editor' src='' style='display: none' width='100%'/>
+    <b:else/>
+      <h4 id='comment-post-message'><data:postCommentMsg/></h4>
+      <p><data:blogCommentMessage/></p>
+      <data:blogTeamBlogMessage/>
+      <a expr:href='data:post.commentFormIframeSrc' id='comment-editor-src'/>
+      <iframe allowtransparency='true' class='blogger-iframe-colorize blogger-comment-from-post' expr:height='data:cmtIframeInitialHeight' frameborder='0' id='comment-editor' name='comment-editor' src='' width='100%'/>
+    </b:if>
+    <data:post.cmtfpIframe/>
+    <script type='text/javascript'>
+      BLOG_CMT_createIframe(&#39;<data:post.appRpcRelayPath/>&#39;);
+    </script>
+  </div>
+</b:includable>
+        <b:includable id='commentDeleteIcon' var='comment'>
+  <span expr:class='&quot;item-control &quot; + data:comment.adminClass'>
+    <b:if cond='data:showCmtPopup'>
+      <div class='goog-toggle-button'>
+        <div class='goog-inline-block comment-action-icon'/>
+      </div>
+    <b:else/>
+      <a class='comment-delete' expr:href='data:comment.deleteUrl' expr:title='data:top.deleteCommentMsg'>
+        <img src='https://resources.blogblog.com/img/icon_delete13.gif'/>
+      </a>
+    </b:if>
+  </span>
+</b:includable>
+        <b:includable id='comment_count_picker' var='post'>
+  <a class='comment-link' expr:href='data:post.addCommentUrl' expr:onclick='data:post.addCommentOnclick'>
+    <data:post.commentLabelFull/>:
+  </a>
+</b:includable>
+        <b:includable id='comment_picker' var='post'>
+  <b:if cond='data:post.showThreadedComments'>
+    <b:include data='post' name='threaded_comments'/>
+  <b:else/>
+    <b:include data='post' name='comments'/>
+  </b:if>
+</b:includable>
+        <b:includable id='comments' var='post'/>
+        <b:includable id='feedLinks'/>
+        <b:includable id='feedLinksBody' var='links'>
+  <div class='feed-links'>
+  <data:feedLinksMsg/>
+  <b:loop values='data:links' var='f'>
+     <a class='feed-link' expr:href='data:f.url' expr:type='data:f.mimeType' target='_blank'><data:f.name/> (<data:f.feedType/>)</a>
+  </b:loop>
+  </div>
+</b:includable>
+        <b:includable id='iframe_comments' var='post'>
+  <!-- G+ comments, no longer available. The includable is retained for backwards-compatibility. -->
+</b:includable>
+        <b:includable id='mobile-index-post' var='post'>
+  <div class='mobile-date-outer date-outer'>
+    <b:if cond='data:post.dateHeader'>
+      <div class='date-header'>
+        <span><data:post.dateHeader/></span>
+      </div>
+    </b:if>
+
+    <div class='mobile-post-outer'>
+      <a expr:href='data:post.url'>
+        <h3 class='mobile-index-title entry-title' itemprop='name'>
+          <data:post.title/>
+        </h3>
+
+        <div class='mobile-index-arrow'>&amp;rsaquo;</div>
+
+        <div class='mobile-index-contents'>
+          <b:if cond='data:post.thumbnailUrl'>
+            <div class='mobile-index-thumbnail'>
+              <div class='Image'>
+                <img expr:src='data:post.thumbnailUrl'/>
+              </div>
+            </div>
+          </b:if>
+
+          <div class='post-body'>
+            <b:if cond='data:post.snippet'><data:post.snippet/></b:if>
+          </div>
+        </div>
+
+        <div style='clear: both;'/>
+      </a>
+
+      <div class='mobile-index-comment'>
+        <b:include cond='data:blog.pageType != &quot;static_page&quot;                          and data:post.allowComments                          and data:post.numComments != 0' data='post' name='comment_count_picker'/>
+      </div>
+    </div>
+  </div>
+</b:includable>
+        <b:includable id='mobile-main' var='top'>
+    <!-- posts -->
+    <div class='blog-posts hfeed'>
+
+      <b:include data='top' name='status-message'/>
+
+      <b:if cond='data:blog.pageType == &quot;index&quot;'>
+        <b:loop values='data:posts' var='post'>
+          <b:include data='post' name='mobile-index-post'/>
+        </b:loop>
+      <b:else/>
+        <b:loop values='data:posts' var='post'>
+          <b:include data='post' name='mobile-post'/>
+        </b:loop>
+      </b:if>
+    </div>
+
+   <b:include name='mobile-nextprev'/>
+</b:includable>
+        <b:includable id='mobile-nextprev'>
+  <div class='blog-pager' id='blog-pager'>
+    <b:if cond='data:newerPageUrl'>
+      <div class='mobile-link-button' id='blog-pager-newer-link'>
+      <a class='blog-pager-newer-link' expr:href='data:newerPageUrl' expr:id='data:widget.instanceId + &quot;_blog-pager-newer-link&quot;' expr:title='data:newerPageTitle'>&amp;lsaquo;</a>
+      </div>
+    </b:if>
+
+    <b:if cond='data:olderPageUrl'>
+      <div class='mobile-link-button' id='blog-pager-older-link'>
+      <a class='blog-pager-older-link' expr:href='data:olderPageUrl' expr:id='data:widget.instanceId + &quot;_blog-pager-older-link&quot;' expr:title='data:olderPageTitle'>&amp;rsaquo;</a>
+      </div>
+    </b:if>
+
+    <div class='mobile-link-button' id='blog-pager-home-link'>
+    <a class='home-link' expr:href='data:blog.homepageUrl'><data:homeMsg/></a>
+    </div>
+
+    <div class='mobile-desktop-link'>
+      <a class='home-link' expr:href='data:desktopLinkUrl'><data:desktopLinkMsg/></a>
+    </div>
+
+  </div>
+  <div class='clear'/>
+</b:includable>
+        <b:includable id='mobile-post' var='post'>
+  <div class='date-outer'>
+    <b:if cond='data:post.dateHeader'>
+      <h2 class='date-header'><span><data:post.dateHeader/></span></h2>
+    </b:if>
+    <div class='date-posts'>
+      <div class='post-outer'>
+
+        <div class='post hentry uncustomized-post-template' itemscope='itemscope' itemtype='http://schema.org/BlogPosting'>
+          <b:if cond='data:post.thumbnailUrl'>
+            <meta expr:content='data:post.thumbnailUrl' itemprop='image_url'/>
+          </b:if>
+          <meta expr:content='data:blog.blogId' itemprop='blogId'/>
+          <meta expr:content='data:post.id' itemprop='postId'/>
+
+          <a expr:name='data:post.id'/>
+          <b:if cond='data:post.title'>
+            <h3 class='post-title entry-title' itemprop='name'>
+              <b:if cond='data:post.link'>
+                <a expr:href='data:post.link'><data:post.title/></a>
+              <b:elseif cond='data:post.url and data:blog.url != data:post.url'/>
+                <a expr:href='data:post.url'><data:post.title/></a>
+              <b:else/>
+                <data:post.title/>
+              </b:if>
+            </h3>
+          </b:if>
+
+          <div class='post-header'>
+            <div class='post-header-line-1'/>
+          </div>
+
+          <div class='post-body entry-content' expr:id='&quot;post-body-&quot; + data:post.id' itemprop='articleBody'>
+            <data:post.body/>
+            <div style='clear: both;'/> <!-- clear for photos floats -->
+          </div>
+
+          <div class='post-footer'>
+            <div class='post-footer-line post-footer-line-1'>
+              <span class='post-author vcard'>
+                <b:if cond='data:top.showAuthor'>
+                  <b:if cond='data:post.authorProfileUrl'>
+                    <span class='fn' itemprop='author' itemscope='itemscope' itemtype='http://schema.org/Person'>
+                      <meta expr:content='data:post.authorProfileUrl' itemprop='url'/>
+                      <a expr:href='data:post.authorProfileUrl' rel='author' title='author profile'>
+                        <span itemprop='name'><data:post.author/></span>
+                      </a>
+                    </span>
+                  <b:else/>
+                    <span class='fn' itemprop='author' itemscope='itemscope' itemtype='http://schema.org/Person'>
+                      <span itemprop='name'><data:post.author/></span>
+                    </span>
+                  </b:if>
+                </b:if>
+              </span>
+
+              <span class='post-timestamp'>
+                <b:if cond='data:top.showTimestamp'>
+                  <data:top.timestampLabel/>
+                  <b:if cond='data:post.url'>
+                    <meta expr:content='data:post.url.canonical' itemprop='url'/>
+                    <a class='timestamp-link' expr:href='data:post.url' rel='bookmark' title='permanent link'><abbr class='published' expr:title='data:post.timestampISO8601' itemprop='datePublished'><data:post.timestamp/></abbr></a>
+                  </b:if>
+                </b:if>
+              </span>
+
+              <span class='post-comment-link'>
+                <b:include cond='data:blog.pageType not in {&quot;item&quot;,&quot;static_page&quot;}                                  and data:post.allowComments' data='post' name='comment_count_picker'/>
+              </span>
+            </div>
+
+            <div class='post-footer-line post-footer-line-2'>
+              <b:if cond='data:top.showMobileShare'>
+                <div class='mobile-link-button goog-inline-block' id='mobile-share-button'>
+                  <a href='javascript:void(0);'><data:shareMsg/></a>
+                </div>
+              </b:if>
+            </div>
+
+          </div>
+        </div>
+
+        <b:include cond='data:blog.pageType in {&quot;static_page&quot;,&quot;item&quot;}' data='post' name='comment_picker'/>
+      </div>
+    </div>
+  </div>
+</b:includable>
+        <b:includable id='nextprev'>
+  <div class='blog-pager' id='blog-pager'>
+    <b:if cond='data:newerPageUrl'>
+      <span id='blog-pager-newer-link'>
+      <a class='blog-pager-newer-link' expr:href='data:newerPageUrl' expr:id='data:widget.instanceId + &quot;_blog-pager-newer-link&quot;' expr:title='data:newerPageTitle'><data:newerPageTitle/></a>
+      </span>
+    </b:if>
+
+    <b:if cond='data:olderPageUrl'>
+      <span id='blog-pager-older-link'>
+      <a class='blog-pager-older-link' expr:href='data:olderPageUrl' expr:id='data:widget.instanceId + &quot;_blog-pager-older-link&quot;' expr:title='data:olderPageTitle'><data:olderPageTitle/></a>
+      </span>
+    </b:if>
+
+    <a class='home-link' expr:href='data:blog.homepageUrl'><data:homeMsg/></a>
+
+    <b:if cond='data:mobileLinkUrl'>
+      <div class='blog-mobile-link'>
+        <a expr:href='data:mobileLinkUrl'><data:mobileLinkMsg/></a>
+      </div>
+    </b:if>
+
+  </div>
+  <div class='clear'/>
+</b:includable>
+        <b:includable id='post' var='post'/>
+        <b:includable id='postQuickEdit' var='post'>
+  <b:if cond='data:post.editUrl'>
+    <span expr:class='&quot;item-control &quot; + data:post.adminClass'>
+      <a expr:href='data:post.editUrl' expr:title='data:top.editPostMsg'>
+        <img alt='' class='icon-action' height='18' src='https://resources.blogblog.com/img/icon18_edit_allbkg.gif' width='18'/>
+      </a>
+    </span>
+  </b:if>
+</b:includable>
+        <b:includable id='shareButtons' var='post'>
+  <b:if cond='data:top.showEmailButton'><a class='goog-inline-block share-button sb-email' expr:href='data:post.sharePostUrl + &quot;&amp;target=email&quot;' expr:title='data:top.emailThisMsg' target='_blank'><span class='share-button-link-text'><data:top.emailThisMsg/></span></a></b:if><b:if cond='data:top.showBlogThisButton'><a class='goog-inline-block share-button sb-blog' expr:href='data:post.sharePostUrl + &quot;&amp;target=blog&quot;' expr:onclick='&quot;window.open(this.href, \&quot;_blank\&quot;, \&quot;height=270,width=475\&quot;); return false;&quot;' expr:title='data:top.blogThisMsg' target='_blank'><span class='share-button-link-text'><data:top.blogThisMsg/></span></a></b:if><b:if cond='data:top.showTwitterButton'><a class='goog-inline-block share-button sb-twitter' expr:href='data:post.sharePostUrl + &quot;&amp;target=twitter&quot;' expr:title='data:top.shareToTwitterMsg' target='_blank'><span class='share-button-link-text'><data:top.shareToTwitterMsg/></span></a></b:if><b:if cond='data:top.showFacebookButton'><a class='goog-inline-block share-button sb-facebook' expr:href='data:post.sharePostUrl + &quot;&amp;target=facebook&quot;' expr:onclick='&quot;window.open(this.href, \&quot;_blank\&quot;, \&quot;height=430,width=640\&quot;); return false;&quot;' expr:title='data:top.shareToFacebookMsg' target='_blank'><span class='share-button-link-text'><data:top.shareToFacebookMsg/></span></a></b:if><b:if cond='data:top.showPinterestButton'><a class='goog-inline-block share-button sb-pinterest' expr:href='data:post.sharePostUrl + &quot;&amp;target=pinterest&quot;' expr:title='data:top.shareToPinterestMsg' target='_blank'><span class='share-button-link-text'><data:top.shareToPinterestMsg/></span></a></b:if>
+</b:includable>
+        <b:includable id='status-message'>
+  <b:if cond='data:navMessage'>
+  <div class='status-msg-wrap'>
+    <div class='status-msg-body'>
+      <data:navMessage/>
+    </div>
+    <div class='status-msg-border'>
+      <div class='status-msg-bg'>
+        <div class='status-msg-hidden'><data:navMessage/></div>
+      </div>
+    </div>
+  </div>
+  <div style='clear: both;'/>
+  </b:if>
+</b:includable>
+        <b:includable id='threaded-comment-form' var='post'>
+  <div class='comment-form'>
+    <a name='comment-form'/>
+    <b:if cond='data:mobile'>
+      <p><data:blogCommentMessage/></p>
+      <data:blogTeamBlogMessage/>
+      <a expr:href='data:post.commentFormIframeSrc' id='comment-editor-src'/>
+      <iframe allowtransparency='true' class='blogger-iframe-colorize blogger-comment-from-post' expr:height='data:cmtIframeInitialHeight' frameborder='0' id='comment-editor' name='comment-editor' src='' style='display: none' width='100%'/>
+    <b:else/>
+      <p><data:blogCommentMessage/></p>
+      <data:blogTeamBlogMessage/>
+      <a expr:href='data:post.commentFormIframeSrc' id='comment-editor-src'/>
+      <iframe allowtransparency='true' class='blogger-iframe-colorize blogger-comment-from-post' expr:height='data:cmtIframeInitialHeight' frameborder='0' id='comment-editor' name='comment-editor' src='' width='100%'/>
+    </b:if>
+    <data:post.cmtfpIframe/>
+    <script type='text/javascript'>
+      BLOG_CMT_createIframe(&#39;<data:post.appRpcRelayPath/>&#39;);
+    </script>
+  </div>
+</b:includable>
+        <b:includable id='threaded_comment_js' var='post'>
+  <script async='async' expr:src='data:post.commentSrc' type='text/javascript'/>
+
+  <script type='text/javascript'>
+    (function() {
+      var items = <data:post.commentJso/>;
+      var msgs = <data:post.commentMsgs/>;
+      var config = <data:post.commentConfig/>;
+
+// <![CDATA[
+      var cursor = null;
+      if (items && items.length > 0) {
+        cursor = parseInt(items[items.length - 1].timestamp) + 1;
+      }
+
+      var bodyFromEntry = function(entry) {
+        var text = (entry &&
+                    ((entry.content && entry.content.$t) ||
+                     (entry.summary && entry.summary.$t))) ||
+            '';
+        if (entry && entry.gd$extendedProperty) {
+          for (var k in entry.gd$extendedProperty) {
+            if (entry.gd$extendedProperty[k].name == 'blogger.contentRemoved') {
+              return '<span class="deleted-comment">' + text + '</span>';
+            }
+          }
+        }
+        return text;
+      }
+
+      var parse = function(data) {
+        cursor = null;
+        var comments = [];
+        if (data && data.feed && data.feed.entry) {
+          for (var i = 0, entry; entry = data.feed.entry[i]; i++) {
+            var comment = {};
+            // comment ID, parsed out of the original id format
+            var id = /blog-(\d+).post-(\d+)/.exec(entry.id.$t);
+            comment.id = id ? id[2] : null;
+            comment.body = bodyFromEntry(entry);
+            comment.timestamp = Date.parse(entry.published.$t) + '';
+            if (entry.author && entry.author.constructor === Array) {
+              var auth = entry.author[0];
+              if (auth) {
+                comment.author = {
+                  name: (auth.name ? auth.name.$t : undefined),
+                  profileUrl: (auth.uri ? auth.uri.$t : undefined),
+                  avatarUrl: (auth.gd$image ? auth.gd$image.src : undefined)
+                };
+              }
+            }
+            if (entry.link) {
+              if (entry.link[2]) {
+                comment.link = comment.permalink = entry.link[2].href;
+              }
+              if (entry.link[3]) {
+                var pid = /.*comments\/default\/(\d+)\?.*/.exec(entry.link[3].href);
+                if (pid && pid[1]) {
+                  comment.parentId = pid[1];
+                }
+              }
+            }
+            comment.deleteclass = 'item-control blog-admin';
+            if (entry.gd$extendedProperty) {
+              for (var k in entry.gd$extendedProperty) {
+                if (entry.gd$extendedProperty[k].name == 'blogger.itemClass') {
+                  comment.deleteclass += ' ' + entry.gd$extendedProperty[k].value;
+                } else if (entry.gd$extendedProperty[k].name == 'blogger.displayTime') {
+                  comment.displayTime = entry.gd$extendedProperty[k].value;
+                }
+              }
+            }
+            comments.push(comment);
+          }
+        }
+        return comments;
+      };
+
+      var paginator = function(callback) {
+        if (hasMore()) {
+          var url = config.feed + '?alt=json&v=2&orderby=published&reverse=false&max-results=50';
+          if (cursor) {
+            url += '&published-min=' + new Date(cursor).toISOString();
+          }
+          window.bloggercomments = function(data) {
+            var parsed = parse(data);
+            cursor = parsed.length < 50 ? null
+                : parseInt(parsed[parsed.length - 1].timestamp) + 1
+            callback(parsed);
+            window.bloggercomments = null;
+          }
+          url += '&callback=bloggercomments';
+          var script = document.createElement('script');
+          script.type = 'text/javascript';
+          script.src = url;
+          document.getElementsByTagName('head')[0].appendChild(script);
+        }
+      };
+      var hasMore = function() {
+        return !!cursor;
+      };
+      var getMeta = function(key, comment) {
+        if ('iswriter' == key) {
+          var matches = !!comment.author
+              && comment.author.name == config.authorName
+              && comment.author.profileUrl == config.authorUrl;
+          return matches ? 'true' : '';
+        } else if ('deletelink' == key) {
+          return config.baseUri + '/comment/delete/'
+               + config.blogId + '/' + comment.id;
+        } else if ('deleteclass' == key) {
+          return comment.deleteclass;
+        }
+        return '';
+      };
+
+      var replybox = null;
+      var replyUrlParts = null;
+      var replyParent = undefined;
+
+      var onReply = function(commentId, domId) {
+        if (replybox == null) {
+          // lazily cache replybox, and adjust to suit this style:
+          replybox = document.getElementById('comment-editor');
+          if (replybox != null) {
+            replybox.height = '250px';
+            replybox.style.display = 'block';
+            replyUrlParts = replybox.src.split('#');
+          }
+        }
+        if (replybox && (commentId !== replyParent)) {
+          replybox.src = '';
+          document.getElementById(domId).insertBefore(replybox, null);
+          replybox.src = replyUrlParts[0]
+              + (commentId ? '&parentID=' + commentId : '')
+              + '#' + replyUrlParts[1];
+          replyParent = commentId;
+        }
+      };
+
+      var hash = (window.location.hash || '#').substring(1);
+      var startThread, targetComment;
+      if (/^comment-form_/.test(hash)) {
+        startThread = hash.substring('comment-form_'.length);
+      } else if (/^c[0-9]+$/.test(hash)) {
+        targetComment = hash.substring(1);
+      }
+
+      // Configure commenting API:
+      var configJso = {
+        'maxDepth': config.maxThreadDepth
+      };
+      var provider = {
+        'id': config.postId,
+        'data': items,
+        'loadNext': paginator,
+        'hasMore': hasMore,
+        'getMeta': getMeta,
+        'onReply': onReply,
+        'rendered': true,
+        'initComment': targetComment,
+        'initReplyThread': startThread,
+        'config': configJso,
+        'messages': msgs
+      };
+
+      var render = function() {
+        if (window.goog && window.goog.comments) {
+          var holder = document.getElementById('comment-holder');
+          window.goog.comments.render(holder, provider);
+        }
+      };
+
+      // render now, or queue to render when library loads:
+      if (window.goog && window.goog.comments) {
+        render();
+      } else {
+        window.goog = window.goog || {};
+        window.goog.comments = window.goog.comments || {};
+        window.goog.comments.loadQueue = window.goog.comments.loadQueue || [];
+        window.goog.comments.loadQueue.push(render);
+      }
+    })();
+// ]]>
+  </script>
+</b:includable>
+        <b:includable id='threaded_comments' var='post'>
+  <div class='comments' id='comments'>
+    <a name='comments'/>
+    <h4><data:post.commentLabelFull/>:</h4>
+
+    <div class='comments-content'>
+      <b:include cond='data:post.embedCommentForm' data='post' name='threaded_comment_js'/>
+      <div id='comment-holder'>
+         <data:post.commentHtml/>
+      </div>
+    </div>
+
+    <p class='comment-footer'>
+      <b:if cond='data:post.allowNewComments'>
+        <b:include data='post' name='threaded-comment-form'/>
+      <b:else/>
+        <data:post.noNewCommentsText/>
+      </b:if>
+    </p>
+
+    <b:if cond='data:showCmtPopup'>
+      <div id='comment-popup'>
+        <iframe allowtransparency='true' frameborder='0' id='comment-actions' name='comment-actions' scrolling='no'>
+        </iframe>
+      </div>
+    </b:if>
+
+    <div id='backlinks-container'>
+    <div expr:id='data:widget.instanceId + &quot;_backlinks-container&quot;'>
+    </div>
+    </div>
+  </div>
+</b:includable>
+      </b:widget>
+      <b:widget id='HTML1' locked='false' title='Footer Info' type='HTML' version='1'>
+        <b:widget-settings>
+          <b:widget-setting name='content'/>
+        </b:widget-settings>
+        <b:includable id='main'><data:content/></b:includable>
+      </b:widget>
+    </b:section>
+  </div>
+
+  <!-- FIREBASE V8 COMPAT LIBRARIES (LOADS SYNCHRONOUSLY, NO MODULE DELAYS) -->
+  <script src='https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js'/>
+  <script src='https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js'/>
+
+  <!-- DASHBOARD CONTROLLER SCRIPT -->
+  <script>
+    //<![CDATA[
+    var firebaseConfig = {
+      apiKey: "AIzaSyD5-UwgFrkzCwJ8Y1FlSBF8iIPvk5lqWy4",
+      authDomain: "lashary-fbmarketsuite.firebaseapp.com",
+      projectId: "lashary-fbmarketsuite"
+    };
+
+    var ADMIN_ACCOUNTS = {
+      "errorcodelagfix@gmail.com": "@Lashary1924",
+      "aswadammarlashary@gmail.com": "@Lashary1924"
+    };
+
+    var db = null;
+    var allUsers = [];
+    var activeTargetUid = null;
+
+    function submitAdminLogin() {
+      var emailEl = document.getElementById('login-email');
+      var passEl = document.getElementById('login-pass');
+      var errEl = document.getElementById('login-error');
+      if (!emailEl || !passEl) return false;
+
+      var email = emailEl.value.trim().toLowerCase();
+      var pass = passEl.value.trim();
+
+      if (ADMIN_ACCOUNTS[email] && ADMIN_ACCOUNTS[email] === pass) {
+        sessionStorage.setItem('lashary_admin_user', email);
+        document.getElementById('login-screen').style.display = 'none';
+        document.getElementById('dashboard-content').style.display = 'block';
+        if (errEl) errEl.style.display = 'none';
+        initFirebaseAndLoad();
+        return false;
+      } else {
+        if (errEl) errEl.style.display = 'block';
+        return false;
+      }
+    }
+
+    function adminLogout() {
+      sessionStorage.removeItem('lashary_admin_user');
+      document.getElementById('dashboard-content').style.display = 'none';
+      document.getElementById('login-screen').style.display = 'flex';
+    }
+
+    function initFirebaseAndLoad() {
+      if (!window.firebase) return;
+      if (!firebase.apps.length) {
+        firebase.initializeApp(firebaseConfig);
+      }
+      db = firebase.firestore();
+      loadUsers();
+    }
+
+    function loadUsers() {
+      if (!db) return;
+      var statusEl = document.getElementById('admin-status');
+      if (statusEl) {
+        statusEl.innerText = '● Loading live customer data...';
+        statusEl.style.color = '#F59E0B';
+      }
+      db.collection('users').get().then(function(snapshot) {
+        allUsers = [];
+        snapshot.forEach(function(docSnap) {
+          var d = docSnap.data() || {};
+          allUsers.push(Object.assign({ uid: docSnap.id }, d));
+        });
+        renderPendingTable(allUsers);
+        renderDeviceTable(allUsers);
+        renderAllUsersTable(allUsers);
+        if (statusEl) {
+          statusEl.innerText = '● Firebase Online (' + allUsers.length + ' Users Loaded)';
+          statusEl.style.color = '#10B981';
+        }
+      }).catch(function(err) {
+        console.error('loadUsers error:', err);
+        if (statusEl) {
+          statusEl.innerText = '⚠️ Connection Error: ' + err.message;
+          statusEl.style.color = '#EF4444';
+        }
+        showErrorInTables(err.message);
+      });
+    }
+
+    function showErrorInTables(msg) {
+      ['pending-table-body', 'device-table-body', 'user-table-body'].forEach(function(id) {
+        var el = document.getElementById(id);
+        if (el) el.innerHTML = '<tr><td colspan="6" style="text-align: center; color: #EF4444; padding: 24px;">⚠️ ' + msg + '</td></tr>';
+      });
+    }
+
+    function renderPendingTable(users) {
+      var tbody = document.getElementById('pending-table-body');
+      if (!tbody) return;
+      tbody.innerHTML = '';
+      var pendingUsers = users.filter(function(u) { return (u.status || 'pending') === 'pending'; });
+      if (!pendingUsers.length) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; color: #10B981; padding: 20px;">✅ No pending activation requests! All accounts processed.</td></tr>';
+        return;
+      }
+      pendingUsers.forEach(function(u) {
+        var tr = document.createElement('tr');
+        var uid = u.uid || 'unknown';
+        var accId = 'ACC-' + uid.substring(0, 8).toUpperCase();
+        var planObj = u.plan || {};
+        var planName = planObj.plan_name || planObj.plan_id || u.billingCycle || 'None';
+        tr.innerHTML = 
+          '<td><strong>' + (u.displayName || 'User') + '</strong></td>' +
+          '<td>' + (u.email || 'No email') + '</td>' +
+          '<td><strong style="color: #38BDF8;">' + accId + '</strong></td>' +
+          '<td>' + planName + ' (' + (u.billingCycle || 'monthly') + ')</td>' +
+          '<td><span class="status-badge status-pending">PENDING</span></td>' +
+          '<td class="actions-grid">' +
+            '<button class="btn btn-sync" onclick="openAuthModal(\'' + uid + '\')">✏️ Edit &amp; Activate</button>' +
+          '</td>';
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderDeviceTable(users) {
+      var tbody = document.getElementById('device-table-body');
+      if (!tbody) return;
+      tbody.innerHTML = '';
+      if (!users.length) {
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align: center; color: #64748B; padding: 20px;">No user devices registered.</td></tr>';
+        return;
+      }
+      users.forEach(function(u) {
+        var tr = document.createElement('tr');
+        var uid = u.uid || 'unknown';
+        var accId = 'ACC-' + uid.substring(0, 8).toUpperCase();
+        var rawDevs = Array.isArray(u.authorizedDeviceIds) ? u.authorizedDeviceIds : (u.authorizedDeviceIds ? [u.authorizedDeviceIds] : []);
+        var devs = rawDevs.filter(function(d) { return d && d !== 'ADD_DEVICE_ID_HERE'; }).join(', ') || (rawDevs[0] || 'ADD_DEVICE_ID_HERE');
+        tr.innerHTML = 
+          '<td><strong>' + (u.displayName || u.email || 'User') + '</strong><br/><span style="color: #64748B; font-size: 11px;">' + (u.email || '') + '</span></td>' +
+          '<td><strong style="color: #38BDF8;">' + accId + '</strong></td>' +
+          '<td><strong style="color: #8B5CF6;">' + (u.seatLimit !== undefined ? u.seatLimit : 0) + ' Seat(s)</strong></td>' +
+          '<td><code style="color: #10B981; font-size: 12px; font-weight: 700;">' + devs + '</code></td>' +
+          '<td class="actions-grid">' +
+            '<button class="btn btn-primary" onclick="openAuthModal(\'' + uid + '\')">✏️ Edit Device &amp; Seats</button>' +
+            '<button class="btn btn-danger" onclick="clearDevices(\'' + uid + '\')">Reset Device</button>' +
+          '</td>';
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderAllUsersTable(users) {
+      var tbody = document.getElementById('user-table-body');
+      if (!tbody) return;
+      tbody.innerHTML = '';
+      if (!users.length) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; color: #64748B; padding: 20px;">No users found.</td></tr>';
+        return;
+      }
+      users.forEach(function(u) {
+        var tr = document.createElement('tr');
+        var uid = u.uid || 'unknown';
+        var accId = 'ACC-' + uid.substring(0, 8).toUpperCase();
+        var status = u.status || 'pending';
+        var badgeClass = status === 'active' ? 'status-active' : (status === 'expired' ? 'status-expired' : (status === 'suspended' ? 'status-suspended' : 'status-pending'));
+        var expText = 'Unlimited';
+        var planObj = u.plan || {};
+        var expiresAt = u.expiresAt || planObj.expires_at;
+        if (expiresAt) {
+          try { expText = new Date(expiresAt).toLocaleString(); } catch(e) { expText = expiresAt; }
+        }
+        var planName = planObj.plan_name || planObj.plan_id || u.billingCycle || 'None';
+        tr.innerHTML = 
+          '<td><strong style="color: #38BDF8;">' + accId + '</strong></td>' +
+          '<td><strong>' + (u.displayName || 'User') + '</strong></td>' +
+          '<td>' + (u.email || 'No email') + '</td>' +
+          '<td>' + planName + ' (' + (u.seatLimit !== undefined ? u.seatLimit : 0) + ' Seat)</td>' +
+          '<td><span class="status-badge ' + badgeClass + '">' + status + '</span></td>' +
+          '<td class="actions-grid">' +
+            '<button class="btn btn-sync" onclick="openAuthModal(\'' + uid + '\')">✏️ Edit Account</button>' +
+            '<button class="btn btn-danger" onclick="suspendUser(\'' + uid + '\')">Suspend</button>' +
+          '</td>';
+        tbody.appendChild(tr);
+      });
+    }
+
+    function openAuthModal(uid) {
+      var u = allUsers.find(function(x) { return x.uid === uid; });
+      if (!u) return;
+      activeTargetUid = uid;
+      document.getElementById('modal-user-name').innerText = u.displayName || 'User';
+      document.getElementById('modal-user-email').innerText = u.email || 'No email';
+      document.getElementById('modal-user-accid').innerText = 'Account ID: ACC-' + u.uid.substring(0, 8).toUpperCase();
+      
+      var devs = Array.isArray(u.authorizedDeviceIds) ? u.authorizedDeviceIds.filter(function(d) { return d && d !== 'ADD_DEVICE_ID_HERE'; }).join(', ') : (u.authorizedDeviceIds || '');
+      document.getElementById('modal-device-id').value = devs;
+      document.getElementById('modal-status-choice').value = u.status || 'active';
+      
+      var currentLimit = u.seatLimit !== undefined ? u.seatLimit : 0;
+      document.getElementById('current-seats-tag').innerText = currentLimit + ' Seat(s)';
+      
+      var seatSelect = document.getElementById('modal-seat-choice');
+      if (currentLimit >= 1 && currentLimit <= 10) {
+        seatSelect.value = String(currentLimit);
+        document.getElementById('custom-seat-group').style.display = 'none';
+      } else {
+        seatSelect.value = 'custom';
+        document.getElementById('custom-seat-group').style.display = 'flex';
+        document.getElementById('modal-custom-seats').value = String(currentLimit);
+      }
+
+      document.getElementById('modal-cycle-choice').value = u.billingCycle || 'monthly';
+      var planObj = u.plan || {};
+      document.getElementById('modal-plan-name').value = planObj.plan_name || planObj.plan_id || 'Solo';
+      
+      var exp = u.expiresAt || planObj.expires_at || new Date(Date.now() + 30*24*60*60*1000).toISOString();
+      document.getElementById('modal-expires-at').value = exp;
+      
+      document.getElementById('auth-modal').style.display = 'flex';
+    }
+
+    function closeAuthModal() {
+      document.getElementById('auth-modal').style.display = 'none';
+      activeTargetUid = null;
+    }
+
+    function submitDeviceActivation() {
+      if (!db || !activeTargetUid) return;
+      var saveBtn = document.getElementById('save-btn');
+      var originalText = saveBtn.innerHTML;
+      
+      saveBtn.disabled = true;
+      saveBtn.innerHTML = '<span class="spinner-icon"></span> ⏳ Saving &amp; Pushing to Firebase...';
+
+      var devIdInput = document.getElementById('modal-device-id').value.trim();
+      var devList = devIdInput ? devIdInput.split(',').map(function(s) { return s.trim(); }).filter(Boolean) : ['ADD_DEVICE_ID_HERE'];
+      
+      var newStatus = document.getElementById('modal-status-choice').value;
+      
+      var newSeats = 1;
+      var seatChoice = document.getElementById('modal-seat-choice').value;
+      if (seatChoice === 'custom') {
+        newSeats = parseInt(document.getElementById('modal-custom-seats').value) || 1;
+      } else {
+        newSeats = parseInt(seatChoice) || 1;
+      }
+
+      var newCycle = document.getElementById('modal-cycle-choice').value;
+      var newPlanName = document.getElementById('modal-plan-name').value.trim() || 'Solo';
+      var newExpires = document.getElementById('modal-expires-at').value.trim() || new Date(Date.now() + 30*24*60*60*1000).toISOString();
+
+      var now = new Date();
+      var userRef = db.collection('users').doc(activeTargetUid);
+      
+      userRef.update({
+        status: newStatus,
+        billingCycle: newCycle,
+        seatLimit: newSeats,
+        authorizedDeviceIds: devList,
+        expiresAt: newExpires,
+        plan: {
+          plan_id: newCycle.indexOf('demo') !== -1 ? newCycle : (newCycle === 'annual' ? 'solo_annual' : 'solo'),
+          plan_name: newPlanName,
+          billing_cycle: newCycle,
+          activated_at: now.toISOString(),
+          expires_at: newExpires
+        },
+        updatedAt: now.toISOString()
+      }).then(function() {
+        saveBtn.innerHTML = '✅ Saved Successfully!';
+        setTimeout(function() {
+          saveBtn.disabled = false;
+          saveBtn.innerHTML = originalText;
+          closeAuthModal();
+          loadUsers();
+        }, 1000);
+      }).catch(function(err) {
+        alert('Error updating Firebase: ' + err.message);
+        saveBtn.disabled = false;
+        saveBtn.innerHTML = originalText;
+      });
+    }
+
+    function setPresetExpiration(val, unit) {
+      var now = new Date();
+      var ms = unit === 'hours' ? val * 60 * 60 * 1000 : val * 24 * 60 * 60 * 1000;
+      var exp = new Date(now.getTime() + ms);
+      document.getElementById('modal-expires-at').value = exp.toISOString();
+      if (unit === 'hours') {
+        document.getElementById('modal-cycle-choice').value = 'demo_' + val + 'h';
+        document.getElementById('modal-plan-name').value = val + '-Hour Free Demo';
+        document.getElementById('modal-status-choice').value = 'active';
+      } else if (val >= 365) {
+        document.getElementById('modal-cycle-choice').value = 'annual';
+        document.getElementById('modal-plan-name').value = 'Solo Annual';
+        document.getElementById('modal-status-choice').value = 'active';
+      } else {
+        document.getElementById('modal-cycle-choice').value = 'monthly';
+        document.getElementById('modal-plan-name').value = 'Solo';
+        document.getElementById('modal-status-choice').value = 'active';
+      }
+    }
+
+    function onCycleChanged() {
+      var cyc = document.getElementById('modal-cycle-choice').value;
+      if (cyc === 'demo_24h') setPresetExpiration(24, 'hours');
+      else if (cyc === 'demo_12h') setPresetExpiration(12, 'hours');
+      else if (cyc === 'annual') setPresetExpiration(365, 'days');
+      else setPresetExpiration(30, 'days');
+    }
+
+    function onSeatChoiceChanged() {
+      var val = document.getElementById('modal-seat-choice').value;
+      var customGroup = document.getElementById('custom-seat-group');
+      if (val === 'custom') {
+        if (customGroup) customGroup.style.display = 'flex';
+      } else {
+        if (customGroup) customGroup.style.display = 'none';
+      }
+    }
+
+    function clearDevices(uid) {
+      if (!db || !confirm('Reset hardware device authorizations for this user?')) return;
+      db.collection('users').doc(uid).update({
+        authorizedDeviceIds: ['ADD_DEVICE_ID_HERE'],
+        updatedAt: new Date().toISOString()
+      }).then(function() {
+        alert('Device authorizations reset.');
+        loadUsers();
+      });
+    }
+
+    function suspendUser(uid) {
+      if (!db || !confirm('Are you sure you want to suspend this account?')) return;
+      db.collection('users').doc(uid).update({
+        status: 'suspended',
+        updatedAt: new Date().toISOString()
+      }).then(function() {
+        alert('User suspended.');
+        loadUsers();
+      });
+    }
+
+    function filterUsers() {
+      var q = document.getElementById('search-input').value.toLowerCase();
+      var filtered = allUsers.filter(function(u) {
+        return (u.email && u.email.toLowerCase().indexOf(q) !== -1) ||
+               (u.displayName && u.displayName.toLowerCase().indexOf(q) !== -1) ||
+               (u.uid && u.uid.toLowerCase().indexOf(q) !== -1) ||
+               ('acc-' + (u.uid || '').substring(0, 8)).toLowerCase().indexOf(q) !== -1 ||
+               (Array.isArray(u.authorizedDeviceIds) && u.authorizedDeviceIds.some(function(d) { return String(d).toLowerCase().indexOf(q) !== -1; }));
+      });
+      renderAllUsersTable(filtered);
+    }
+
+    function scrollToElement(id) {
+      var el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function checkSavedSession() {
+      var saved = sessionStorage.getItem('lashary_admin_user');
+      if (saved && ADMIN_ACCOUNTS[saved]) {
+        document.getElementById('login-screen').style.display = 'none';
+        document.getElementById('dashboard-content').style.display = 'block';
+        initFirebaseAndLoad();
+      }
+    }
+    checkSavedSession();
+    //]]>
+  </script>
+</body>
+</html>

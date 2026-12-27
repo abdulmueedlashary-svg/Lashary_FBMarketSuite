@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lashary FBMarketSuite — Admin Management Panel</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0B0F19;
+      --card-bg: #111827;
+      --card-border: #1F2937;
+      --accent-blue: #38BDF8;
+      --accent-green: #10B981;
+      --accent-amber: #F59E0B;
+      --accent-red: #EF4444;
+      --text-main: #F8FAFC;
+      --text-muted: #94A3B8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+    body { background-color: var(--bg-dark); color: var(--text-main); padding: 24px; }
+
+    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--card-border); }
+    .brand { font-size: 22px; font-weight: 800; color: var(--accent-blue); letter-spacing: 0.5px; }
+    .subtitle { font-size: 13px; color: var(--text-muted); margin-top: 4px; }
+
+    .card { background-color: var(--card-bg); border: 1px solid var(--card-border); border-radius: 12px; padding: 20px; margin-bottom: 20px; }
+    .card-title { font-size: 16px; font-weight: 700; margin-bottom: 14px; color: var(--text-main); }
+
+    .config-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    input, select, button { width: 100%; padding: 10px 14px; border-radius: 8px; border: 1px solid var(--card-border); background-color: #1E293B; color: var(--text-main); font-size: 13px; outline: none; }
+    input:focus, select:focus { border-color: var(--accent-blue); }
+
+    button { font-weight: 600; cursor: pointer; transition: all 0.2s ease; }
+    button.btn-primary { background: linear-gradient(135deg, #0284C7, #2563EB); border: none; color: #FFF; }
+    button.btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+    button.btn-demo { background-color: #065F46; border: 1px solid #059669; color: #34D399; }
+    button.btn-demo:hover { background-color: #047857; }
+    button.btn-danger { background-color: #7F1D1D; border: 1px solid #991B1B; color: #FCA5A5; }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+    th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--card-border); font-size: 13px; }
+    th { color: var(--text-muted); font-weight: 600; text-transform: uppercase; font-size: 11px; letter-spacing: 0.5px; }
+
+    .status-badge { display: inline-block; padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; text-transform: uppercase; }
+    .status-active { background-color: rgba(16, 185, 129, 0.15); color: var(--accent-green); border: 1px solid var(--accent-green); }
+    .status-pending { background-color: rgba(245, 158, 11, 0.15); color: var(--accent-amber); border: 1px solid var(--accent-amber); }
+    .status-expired { background-color: rgba(239, 68, 68, 0.15); color: var(--accent-red); border: 1px solid var(--accent-red); }
+
+    .actions-cell { display: flex; gap: 6px; flex-wrap: wrap; }
+    .actions-cell button { width: auto; padding: 5px 10px; font-size: 11px; }
+
+    .search-bar { margin-bottom: 16px; }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div>
+      <div class="brand">⚡ LASHARY FB MARKETSUITE — ADMIN CONTROL PANEL</div>
+      <div class="subtitle">Firebase Real-Time Subscription & Demo Activation Dashboard</div>
+    </div>
+    <div style="text-align: right;">
+      <span id="admin-status" style="font-size: 12px; color: var(--accent-green);">● Connected to Firestore</span>
+    </div>
+  </div>
+
+  <!-- FIREBASE CONFIG BINDING CARD -->
+  <div class="card">
+    <div class="card-title">1. Firebase Project Config Binding</div>
+    <div class="config-grid">
+      <input type="text" id="cfg-apiKey" placeholder="Firebase API Key">
+      <input type="text" id="cfg-authDomain" placeholder="Auth Domain (e.g. project.firebaseapp.com)">
+      <input type="text" id="cfg-projectId" placeholder="Project ID (e.g. project-id)">
+    </div>
+    <button class="btn-primary" onclick="initializeAdminFirebase()">Initialize & Load Users</button>
+  </div>
+
+  <!-- CUSTOMER MANAGEMENT CARD -->
+  <div class="card">
+    <div class="card-title">2. Customer Subscriptions & Demo Approvals</div>
+    <input type="text" class="search-bar" id="search-input" onkeyup="filterUsers()" placeholder="Search by email, name, or UID...">
+
+    <table>
+      <thead>
+        <tr>
+          <th>Customer Email / Name</th>
+          <th>Account ID & Status</th>
+          <th>Active Plan</th>
+          <th>Expires At</th>
+          <th>Seats</th>
+          <th>1-Click Admin Actions</th>
+        </tr>
+      </thead>
+      <tbody id="user-table-body">
+        <tr>
+          <td colspan="6" style="text-align: center; color: var(--text-muted); padding: 24px;">
+            Enter your Firebase project details above and click "Initialize & Load Users".
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- FIREBASE JS SDK v9 -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-app.js";
+    import { getFirestore, collection, getDocs, doc, updateDoc } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore.js";
+
+    let db = null;
+    let allUsers = [];
+
+    window.initializeAdminFirebase = async function() {
+      const apiKey = document.getElementById("cfg-apiKey").value.trim();
+      const authDomain = document.getElementById("cfg-authDomain").value.trim();
+      const projectId = document.getElementById("cfg-projectId").value.trim();
+
+      if (!apiKey || !projectId) {
+        alert("Please enter API Key and Project ID.");
+        return;
+      }
+
+      const firebaseConfig = { apiKey, authDomain, projectId };
+      const app = initializeApp(firebaseConfig);
+      db = getFirestore(app);
+      document.getElementById("admin-status").innerText = "● Connected to " + projectId;
+      await loadUsers();
+    };
+
+    window.loadUsers = async function() {
+      if (!db) return;
+      try {
+        const querySnapshot = await getDocs(collection(db, "users"));
+        allUsers = [];
+        querySnapshot.forEach((docSnap) => {
+          allUsers.push({ uid: docSnap.id, ...docSnap.data() });
+        });
+        renderTable(allUsers);
+      } catch (err) {
+        alert("Error loading users from Firestore: " + err.message);
+      }
+    };
+
+    window.renderTable = function(users) {
+      const tbody = document.getElementById("user-table-body");
+      tbody.innerHTML = "";
+
+      if (!users.length) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align: center; color: var(--text-muted);">No users found.</td></tr>`;
+        return;
+      }
+
+      users.forEach(u => {
+        const tr = document.createElement("tr");
+        const status = u.status || "pending";
+        const badgeClass = status === "active" ? "status-active" : (status === "expired" ? "status-expired" : "status-pending");
+        
+        let expText = "Unlimited";
+        const expiresAt = u.expiresAt || (u.plan && u.plan.expires_at);
+        if (expiresAt) {
+          expText = new Date(expiresAt).toLocaleString();
+        }
+
+        const planName = u.plan ? (u.plan.plan_name || u.plan.plan_id) : (u.billingCycle || "None");
+
+        tr.innerHTML = `
+          <td>
+            <strong>${u.displayName || u.email || "User"}</strong><br>
+            <span style="color: var(--text-muted); font-size: 11px;">${u.email}</span>
+          </td>
+          <td>
+            <span class="status-badge ${badgeClass}">${status}</span><br>
+            <span style="color: var(--text-muted); font-size: 11px;">${u.uid.substring(0, 10)}...</span>
+          </td>
+          <td>${planName}</td>
+          <td><strong style="color: var(--accent-blue);">${expText}</strong></td>
+          <td>${u.seatLimit || 1} Seat(s)</td>
+          <td class="actions-cell">
+            <button class="btn-demo" onclick="activateDemo('${u.uid}', 24)">⚡ 24h Demo</button>
+            <button class="btn-demo" onclick="activateDemo('${u.uid}', 12)">⚡ 12h Demo</button>
+            <button class="btn-primary" onclick="activatePlan('${u.uid}', 30, 'Solo Monthly')">1 Month</button>
+            <button class="btn-primary" onclick="activatePlan('${u.uid}', 365, 'Solo Annual')">1 Year</button>
+            <button class="btn-danger" onclick="suspendUser('${u.uid}')">Suspend</button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    };
+
+    window.activateDemo = async function(uid, hours) {
+      if (!db) return;
+      const now = new Date();
+      const exp = new Date(now.getTime() + hours * 60 * 60 * 1000);
+
+      const userRef = doc(db, "users", uid);
+      await updateDoc(userRef, {
+        status: "active",
+        billingCycle: `demo_${hours}h`,
+        seatLimit: 1,
+        expiresAt: exp.toISOString(),
+        plan: {
+          plan_id: `demo_${hours}h`,
+          plan_name: `${hours}-Hour Free Demo`,
+          billing_cycle: `demo_${hours}h`,
+          activated_at: now.toISOString(),
+          expires_at: exp.toISOString()
+        },
+        updatedAt: now.toISOString()
+      });
+      alert(`Activated ${hours}-Hour Demo for user!`);
+      await loadUsers();
+    };
+
+    window.activatePlan = async function(uid, days, planName) {
+      if (!db) return;
+      const now = new Date();
+      const exp = new Date(now.getTime() + days * 24 * 60 * 60 * 1000);
+
+      const userRef = doc(db, "users", uid);
+      await updateDoc(userRef, {
+        status: "active",
+        billingCycle: days >= 365 ? "annual" : "monthly",
+        seatLimit: 1,
+        expiresAt: exp.toISOString(),
+        plan: {
+          plan_id: days >= 365 ? "solo_annual" : "solo",
+          plan_name: planName,
+          billing_cycle: days >= 365 ? "annual" : "monthly",
+          activated_at: now.toISOString(),
+          expires_at: exp.toISOString()
+        },
+        updatedAt: now.toISOString()
+      });
+      alert(`Activated ${planName} (${days} Days) for user!`);
+      await loadUsers();
+    };
+
+    window.suspendUser = async function(uid) {
+      if (!db || !confirm("Are you sure you want to suspend this account?")) return;
+      const userRef = doc(db, "users", uid);
+      await updateDoc(userRef, {
+        status: "suspended",
+        updatedAt: new Date().toISOString()
+      });
+      alert("User suspended.");
+      await loadUsers();
+    };
+
+    window.filterUsers = function() {
+      const q = document.getElementById("search-input").value.toLowerCase();
+      const filtered = allUsers.filter(u => 
+        (u.email && u.email.toLowerCase().includes(q)) ||
+        (u.displayName && u.displayName.toLowerCase().includes(q)) ||
+        (u.uid && u.uid.toLowerCase().includes(q))
+      );
+      renderTable(filtered);
+    };
+  </script>
+</body>
+</html>

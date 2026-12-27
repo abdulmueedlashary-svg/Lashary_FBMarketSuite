@@ -1,0 +1,9 @@
+{
+  "$schema": "https://schema.githubusercontent.com/tauri-apps/tauri/dev/crates/tauri-utils/schema.json",
+  "identifier": "default",
+  "description": "Default capability for OmniSeller desktop window",
+  "windows": ["main"],
+  "permissions": [
+    "core:default"
+  ]
+}

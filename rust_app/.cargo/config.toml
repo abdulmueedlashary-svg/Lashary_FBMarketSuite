@@ -1,0 +1,8 @@
+[build]
+# Strip local developer workspace and user home paths from all compiled binaries.
+rustflags = [
+    "--remap-path-prefix", "G:\\Saas Softwares\\Lashary_FBMarketSuite=/md",
+    "--remap-path-prefix", "g:\\Saas Softwares\\Lashary_FBMarketSuite=/md",
+    "--remap-path-prefix", "C:\\Users\\error\\.cargo=/cargo",
+    "--remap-path-prefix", "C:\\Users\\error\\.rustup=/rustup",
+]

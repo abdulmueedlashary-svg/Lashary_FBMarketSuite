@@ -1,0 +1,18 @@
+{
+    "releasedAt":  "2026-12-16T18:44:22Z",
+    "releaseNotes":  [
+                         "MarketDesk Atelier design system (Deep Graphite Dark + Warm Porcelain Light + selective glass surfaces)",
+                         "Genuine supervised Blender 5.2 LTS IPC bridge + Stage 3D live viewport preview \u0026 hierarchy",
+                         "Unrestricted custom video duration (seconds to multi-hour shot-segmented checkpoint renders)",
+                         "Continuous Visual QA frame analyzer with automatic lighting correction, re-render \u0026 SQLite issue register",
+                         "Non-destructive multi-track Video \u0026 Audio Editor with FFmpeg filter graphs, kinetic titles \u0026 OpenTimelineIO (.otio) export",
+                         "AI Development Team (18 specialist roles \u0026 presets), persistent SQLite job recovery, Notification Center \u0026 Windows Toasts",
+                         "Marketplace Listing Folders, strict Dry Run validation, backup-first legacy migration installer"
+                     ],
+    "signed":  false,
+    "codename":  "Atelier",
+    "downloadUrl":  "https://lasharyfbmarketsuite.pages.dev/downloads/MarketDesk_2.7.0_x64_Setup.exe",
+    "version":  "2.7.0",
+    "sizeBytes":  13746707,
+    "sha256":  "52d47330aa150072890675bf151be751a2f3202171905723f04450f8ca9e0a49"
+}

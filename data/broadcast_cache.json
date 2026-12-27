@@ -1,0 +1,14 @@
+{
+  "id": "broadcast-v2-production",
+  "title": "\u26a1 OmniSeller v2.0 Released: 50x Thunder Blast & AI Video Studio",
+  "message": "Upgrade to v2.0 now! 1 Facebook ID published in ~1 minute, AI Video Studio with Veo 3, Group Suite with 4h bumps, and Voice-to-Voice Rental Replies.",
+  "type": "announcement",
+  "targetVersion": "2.0.0",
+  "downloadUrl": "https://lasharysoftwares.online/downloads/OmniSeller_v2.0_x64_Setup.exe",
+  "actionText": "Download v2.0 Setup",
+  "mandatory": false,
+  "active": true,
+  "author": "Lashary Softwares",
+  "createdAt": "2026-10-26T16:48:25.405022+00:00",
+  "updatedAt": "2026-10-26T16:48:25.405038+00:00"
+}

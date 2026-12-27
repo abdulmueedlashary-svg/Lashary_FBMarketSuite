@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MarketDesk v2.7.0 Atelier — Native AI Cinema Studio &amp; Commerce Desk</title>
+  <meta name="description" content="MarketDesk v2.7.0 Atelier by Lashary Softwares: Genuine supervised Blender 3D cinema studio, unrestricted custom video duration, continuous Visual QA, non-destructive FFmpeg Video Editor, AI Dev Team, Aria voice assistant, and Facebook Marketplace automation." />
+  <link rel="icon" type="image/png" href="assets/app_icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0d0f12;
+      --surface: #13161b;
+      --surface-elev: #191d24;
+      --border: rgba(240, 243, 248, 0.08);
+      --border-strong: rgba(240, 243, 248, 0.16);
+      --text: #f0f2f5;
+      --muted: #9aa3b2;
+      --accent: #10b981;
+      --accent-hover: #059669;
+      --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+      --font-sans: "Instrument Sans", system-ui, sans-serif;
+      --font-mono: "JetBrains Mono", monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+      opacity: 0.028;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 180px 180px;
+    }
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+    nav {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(13, 15, 18, 0.8);
+      backdrop-filter: blur(20px) saturate(160%);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); }
+    .brand img { width: 32px; height: 32px; border-radius: 8px; }
+    .brand strong { font-family: var(--font-display); font-size: 17px; letter-spacing: -0.02em; }
+    .brand span { font-family: var(--font-mono); font-size: 11px; color: var(--accent); margin-left: 6px; }
+    .nav-links { display: flex; gap: 22px; list-style: none; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 13.5px; transition: color 150ms ease; }
+    .nav-links a:hover { color: var(--text); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      border-radius: 11px; font-weight: 600; font-size: 13.5px; padding: 10px 18px;
+      text-decoration: none; cursor: pointer; border: 1px solid transparent;
+      transition: transform 160ms cubic-bezier(0.23,1,0.32,1), background-color 150ms ease, border-color 150ms ease;
+    }
+    .btn:active { transform: scale(0.975); }
+    .btn-primary { background: var(--accent); color: #ffffff; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-secondary { background: var(--surface-elev); border-color: var(--border-strong); color: var(--text); }
+    .btn-secondary:hover { border-color: var(--accent); }
+    .hero { padding: 84px 0 60px; text-align: center; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px;
+      background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.34);
+      color: #34d399; font-size: 12.5px; font-weight: 600; margin-bottom: 24px;
+    }
+    h1 {
+      font-family: var(--font-display); font-size: clamp(2.4rem, 5vw, 4rem);
+      line-height: 1.06; letter-spacing: -0.035em; max-width: 860px; margin: 0 auto 20px;
+    }
+    .hl {
+      background: rgba(16, 185, 129, 0.16); color: #34d399;
+      padding: 0 10px; border-radius: 10px; display: inline-block;
+    }
+    .lead { max-width: 680px; margin: 0 auto 32px; font-size: 16px; color: var(--muted); }
+    .cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+    .stats {
+      margin-top: 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px; border-top: 1px solid var(--border); padding-top: 32px;
+    }
+    .stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
+    .stat-card strong { display: block; font-family: var(--font-mono); font-size: 22px; color: var(--accent); }
+    .stat-card span { font-size: 12.5px; color: var(--muted); }
+    section { padding: 64px 0; border-top: 1px solid var(--border); }
+    h2.sec-title {
+      font-family: var(--font-display); font-size: clamp(1.7rem, 3vw, 2.3rem);
+      letter-spacing: -0.025em; margin-bottom: 10px; text-align: center;
+    }
+    p.sec-sub { text-align: center; color: var(--muted); max-width: 620px; margin: 0 auto 36px; font-size: 14.5px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 22px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .card h3 { font-family: var(--font-display); font-size: 16.5px; letter-spacing: -0.015em; }
+    .card p { font-size: 13.5px; color: var(--muted); }
+    .pricing-controls { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 28px; }
+    .seg { display: inline-flex; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 4px; gap: 4px; }
+    .seg button {
+      background: transparent; border: none; color: var(--muted); padding: 7px 14px;
+      border-radius: 8px; font-weight: 600; font-size: 12.5px; cursor: pointer;
+    }
+    .seg button.active { background: var(--accent); color: #fff; }
+    .pricing-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+    @media (max-width: 1060px) { .pricing-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 620px) { .pricing-grid { grid-template-columns: 1fr; } }
+    .plan {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 24px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
+    }
+    .plan.featured { border-color: var(--accent); box-shadow: 0 14px 32px -18px rgba(0, 0, 0, 0.55); }
+    .plan-head { display: flex; align-items: center; justify-content: space-between; }
+    .plan-head h3 { font-family: var(--font-display); font-size: 21px; }
+    .badge { font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,0.07); }
+    .plan.featured .badge { background: var(--accent); color: #fff; }
+    .price-row { display: flex; align-items: baseline; gap: 6px; margin-top: 10px; }
+    .price-val { font-family: var(--font-mono); font-size: 30px; font-weight: 700; }
+    .price-strike { font-family: var(--font-mono); font-size: 12.5px; text-decoration: line-through; color: var(--muted); }
+    .plan ul { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: var(--muted); }
+    .plan li::before { content: "✓ "; color: var(--accent); font-weight: 700; }
+    footer { padding: 40px 0; border-top: 1px solid var(--border); text-align: center; color: var(--muted); font-size: 13px; }
+    @media (max-width: 780px) { .nav-links { display: none; } }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="wrap nav-inner">
+      <a href="#" class="brand">
+        <img src="assets/app_icon.png" alt="MarketDesk" />
+        <strong>MarketDesk<span>v2.7.0 Atelier</span></strong>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#features">Capabilities</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#download">Download</a></li>
+        <li><a href="https://lasharyadminportal.pages.dev" target="_blank" rel="noopener">Admin Console</a></li>
+      </ul>
+      <div style="display:flex; gap:10px;">
+        <a href="#pricing" class="btn btn-secondary">Plans</a>
+        <a href="#download" class="btn btn-primary">Download v2.7.0</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="wrap">
+      <div class="pill">MarketDesk v2.7.0 Atelier · Native Rust Windows Suite · Blender 5.2 &amp; FFmpeg Powered</div>
+      <h1>Direct <span class="hl">genuine 3D cinema</span>, edit video &amp; automate commerce from one desk.</h1>
+      <p class="lead">
+        Built in native Rust &amp; Tauri v2 by Lashary Softwares. Combine a supervised <strong>Blender 3D Cinema Pipeline</strong> with unrestricted shot-segmented duration, <strong>Continuous Visual QA</strong>, a <strong>Non-Destructive Multi-Track Video &amp; Audio Editor</strong>, <strong>Aria AI</strong>, and <strong>Facebook Marketplace Automation</strong>.
+      </p>
+      <div class="cta-row">
+        <a href="#download" class="btn btn-primary" style="padding:13px 26px; font-size:15px;">Download MarketDesk v2.7.0 Atelier (Windows x64)</a>
+        <a href="https://wa.me/923347881924?text=Hi%20Lashary%20Softwares!%20I%20would%20like%20a%2024-Hour%20Free%20Trial%20of%20MarketDesk%20v2.7.0%20Atelier" class="btn btn-secondary" style="padding:13px 26px; font-size:15px;" target="_blank" rel="noopener">Claim 24h Free Trial</a>
+      </div>
+
+      <div class="stats">
+        <div class="stat-card"><strong>Blender 5.2 IPC</strong><span>Real 3D scenes, lighting &amp; Eevee/Cycles</span></div>
+        <div class="stat-card"><strong>Custom Duration</strong><span>Shot-segmented checkpoint frame renders</span></div>
+        <div class="stat-card"><strong>FFmpeg + .OTIO</strong><span>Non-destructive video editor &amp; audio studio</span></div>
+        <div class="stat-card"><strong>Marketplace Suite</strong><span>Folders, sharding, VIN decode &amp; schedules</span></div>
+      </div>
+    </div>
+  </header>
+
+  <section id="features">
+    <div class="wrap">
+      <h2 class="sec-title">Crafted with Atelier precision — zero fake demos</h2>
+      <p class="sec-sub">Engineered for commercial reliability on Windows 10 &amp; 11 with SQLite crash recovery, Windows Toasts, DPAPI credential protection, and transparent AI provider controls.</p>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Genuine Blender 3D &amp; Visual QA</h3>
+          <p>Supervises your local Blender installation over an authenticated localhost JSON-RPC bridge, inspects every rendered frame for underexposure or corruption, logs QA issues, corrects lighting, and re-verifies automatically.</p>
+        </div>
+        <div class="card">
+          <h3>AI Development Team &amp; Persistent Jobs</h3>
+          <p>Configure specialist production roles (Director, Cinematographer, Lighting Artist, Visual QA Inspector, Film Editor) with SQLite DAG task leases, startup crash recovery, and honest event-driven cursors.</p>
+        </div>
+        <div class="card">
+          <h3>Non-Destructive Video &amp; Audio Studio</h3>
+          <p>Edit multi-track video, kinetic titles, transitions, color grading, and procedural or imported audio — export via real FFmpeg filter graphs with post-export decode verification and OpenTimelineIO (.otio) interchange.</p>
+        </div>
+        <div class="card">
+          <h3>Aria Assistant &amp; Voice Interaction</h3>
+          <p>Chat, Plan, and Autonomous modes with rich Markdown, full session context export, natural voice playback, Windows UIA desktop operator with safety confirmations, and bring-your-own AI provider support (OpenCode, OpenRouter, Gemini, OpenAI).</p>
+        </div>
+        <div class="card">
+          <h3>Universal Asset Library &amp; Poly Haven</h3>
+          <p>Browse CC0 HDRIs, textures, and 3D models powered by Poly Haven with full license provenance, SHA-256 verified downloads, and project usage protection before deletion.</p>
+        </div>
+        <div class="card">
+          <h3>Marketplace Commerce &amp; Folders</h3>
+          <p>Organize listing groups into folders, run strict Dry Run preflight checks, shard campaigns across accounts with Chromium CDP, decode vehicle VINs, and manage schedules &amp; Pay-Per-Call workflows.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="wrap">
+      <h2 class="sec-title">Transparent plans — preserve your existing entitlements</h2>
+      <p class="sec-sub">Code <strong>FLASH20</strong> applies 20% off monthly plans · Save 35% annually · Note: Local Blender/FFmpeg rendering runs on your PC; external third-party AI model usage is governed by your connected provider's limits.</p>
+
+      <div class="pricing-controls">
+        <div class="seg">
+          <button type="button" id="bill-monthly" class="active">Monthly</button>
+          <button type="button" id="bill-annual">Annual (-35%)</button>
+        </div>
+        <div class="seg">
+          <button type="button" id="curr-pkr" class="active">PKR (Rs.)</button>
+          <button type="button" id="curr-usd">USD ($)</button>
+        </div>
+      </div>
+
+      <div class="pricing-grid" id="pricing-grid"></div>
+    </div>
+  </section>
+
+  <section id="download" style="text-align:center;">
+    <div class="wrap">
+      <h2 class="sec-title">Download MarketDesk v2.7.0 Atelier</h2>
+      <p class="sec-sub">Native Windows 10/11 (64-bit) installer with automatic backup-first legacy migration · Local DPAPI storage · Optional Blender 5.2 &amp; FFmpeg integration.</p>
+      <div class="cta-row">
+        <a href="downloads/MarketDesk_2.7.0_x64_Setup.exe" class="btn btn-primary" style="padding:14px 30px; font-size:15px;">Download MarketDesk_2.7.0_x64_Setup.exe</a>
+        <a href="https://wa.me/923347881924?text=Hi!%20I%20downloaded%20MarketDesk%20v2.7.0%20Atelier%20and%20want%20to%20activate%20my%20license." class="btn btn-secondary" style="padding:14px 24px; font-size:15px;" target="_blank" rel="noopener">Activate via WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <strong>MarketDesk v2.7.0 Atelier</strong> · Built with care by <strong>Abdul Mueed Lashary &amp; Aswad Ammar Lashary</strong> · Lashary Softwares
+    </div>
+  </footer>
+
+  <script>
+    const TIERS = [
+      { id: "go", name: "Go", badge: "Solo Starter", pkr: 999, basePkr: 1249, usd: 5, baseUsd: 6, feats: ["1 PC seat · 2 parallel workers", "Marketplace posting & schedules", "Aria free AI + Neural Voice", "10 Blank Canvas MP4 renders / mo", "2 social channels · 1 Brand Kit"] },
+      { id: "pro", name: "Pro", badge: "Most Popular", featured: true, pkr: 2499, basePkr: 3125, usd: 14, baseUsd: 18, feats: ["2 PC seats · 5 parallel workers", "50x Sharded Marketplace posting", "Unlimited Blank Canvas (Cartoons, 3D, Audio MP4)", "Live Voice-to-Voice Call & 24/7 Auto-Inbox", "3 Daily Autopilot Pipelines (6 platforms)", "Ruflo Swarm + Backup Failover"] },
+      { id: "pro_plus", name: "Pro+", badge: "Best for Studios", pkr: 4999, basePkr: 6249, usd: 29, baseUsd: 36, feats: ["5 PC seats · 12 parallel workers", "Dynamic Live-RAM Swarm (10+ AI Agents)", "Skydive Windows UIA Autonomous Control", "Pay-Per-Call (PPC) & Lead Finder", "A/B Covers · 5 Brand Kits"] },
+      { id: "max", name: "Max", badge: "Agency Fleet", pkr: 9999, basePkr: 12499, usd: 59, baseUsd: 74, feats: ["15 PC seats · 30 parallel workers", "Dynamic Live-RAM Swarm (24+ AI Agents)", "Fleet Skydive UIA + Unlimited Brand Kits", "VIP WhatsApp onboarding", "Priority selector hot-patches"] }
+    ];
+    let billing = "monthly", curr = "PKR";
+    function renderPlans() {
+      const grid = document.getElementById("pricing-grid");
+      const factor = billing === "annual" ? 0.65 : 1;
+      grid.innerHTML = TIERS.map(t => {
+        const val = curr === "PKR" ? `Rs. ${(billing === "annual" ? Math.round((t.pkr * factor) / 10) * 10 - 1 : t.pkr).toLocaleString()}` : `$${billing === "annual" ? Math.max(3, Math.round(t.usd * factor)) : t.usd}`;
+        const strike = curr === "PKR" ? `Rs. ${t.basePkr.toLocaleString()}` : `$${t.baseUsd}`;
+        const waMsg = encodeURIComponent(`Hi Lashary Softwares! I want to activate MarketDesk ${t.name} (${billing}) at ${val}/mo with FLASH20.`);
+        return `
+          <div class="plan ${t.featured ? 'featured' : ''}">
+            <div>
+              <div class="plan-head"><h3>${t.name}</h3><span class="badge">${t.badge}</span></div>
+              <div class="price-row"><span class="price-val">${val}</span><span style="color:var(--muted);font-size:13px">/mo</span></div>
+              <div class="price-strike">was ${strike}/mo</div>
+              <ul style="margin-top:16px">${t.feats.map(f => `<li>${f}</li>`).join("")}</ul>
+            </div>
+            <a class="btn ${t.featured ? 'btn-primary' : 'btn-secondary'}" style="width:100%" target="_blank" rel="noopener" href="https://wa.me/923347881924?text=${waMsg}">Choose ${t.name}</a>
+          </div>`;
+      }).join("");
+    }
+    document.getElementById("bill-monthly").onclick = (e) => { billing = "monthly"; e.target.classList.add("active"); document.getElementById("bill-annual").classList.remove("active"); renderPlans(); };
+    document.getElementById("bill-annual").onclick = (e) => { billing = "annual"; e.target.classList.add("active"); document.getElementById("bill-monthly").classList.remove("active"); renderPlans(); };
+    document.getElementById("curr-pkr").onclick = (e) => { curr = "PKR"; e.target.classList.add("active"); document.getElementById("curr-usd").classList.remove("active"); renderPlans(); };
+    document.getElementById("curr-usd").onclick = (e) => { curr = "USD"; e.target.classList.add("active"); document.getElementById("curr-pkr").classList.remove("active"); renderPlans(); };
+    renderPlans();
+  </script>
+</body>
+</html>

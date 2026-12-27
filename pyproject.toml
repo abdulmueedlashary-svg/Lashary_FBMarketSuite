@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lashary-fbmarketsuite"
+version = "2.0.1"
+description = "Professional Windows desktop suite for Facebook Marketplace listing workflows and account organization."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "requests>=2.31.0",
+    "cryptography>=42.0.1",
+    "urllib3>=2.0.1",
+    "playwright>=1.58.0",
+    "Pillow>=11.3.0",
+    "imageio-ffmpeg>=0.6.0",
+    "edge-tts>=7.2.0",
+    "psutil>=6.1.0",
+]
+license = {text = "Proprietary"}
+authors = [
+    {name = "Abdul Mueed Lashary", email = "abdulmueedlashary@gmail.com"},
+    {name = "Aswad Ammar Lashary", email = "abdulmueedlashary@gmail.com"}
+]
+keywords = ["facebook-marketplace", "desktop-automation", "marketplace-suite"]
+
+[project.optional-dependencies]
+legacy-ui = ["PySide6>=6.6.0"]
+test = ["pytest>=8.0.0", "pytest-mock>=3.12.0", "PySide6>=6.6.0"]
+
+[project.scripts]
+fbmarketsuite = "fbmarketsuite.ipc.flutter_host:main"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "--basetemp=build/pytest_tmp"
+
+[tool.setuptools.package-data]
+fbmarketsuite = [
+    "assets/*.png",
+    "assets/*.ico",
+    "assets/*.svg",
+    "assets/*.json.gz",
+    "assets/guide/*.png",
+    "assets/tabler/*.svg",
+    "assets/extensions/**/*",
+    "data/names/**/*",
+]

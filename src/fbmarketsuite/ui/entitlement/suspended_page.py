@@ -1,0 +1,66 @@
+"""
+Suspended Account Page Component for Lashary FBMarketSuite
+"""
+
+import webbrowser
+from PySide6.QtCore import Qt, Signal
+from PySide6.QtWidgets import QWidget, QVBoxLayout, QHBoxLayout, QLabel, QPushButton
+from fbmarketsuite.constants import SUPPORT_WHATSAPP_BASE_URL
+from fbmarketsuite.ui.components.cards import CardFrame
+
+
+class SuspendedPage(QWidget):
+    """Screen displayed when customer account status is suspended."""
+
+    refresh_status_requested = Signal()
+    sign_out_requested = Signal()
+
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        self.setup_ui()
+
+    def setup_ui(self):
+        main_layout = QVBoxLayout(self)
+        main_layout.setAlignment(Qt.AlignCenter)
+        main_layout.setContentsMargins(20, 20, 20, 20)
+
+        card = CardFrame(self)
+        card.setFixedWidth(460)
+        card_layout = QVBoxLayout(card)
+        card_layout.setContentsMargins(30, 35, 30, 35)
+        card_layout.setSpacing(16)
+
+        title = QLabel("Account Suspended")
+        title.setObjectName("HeaderLabel")
+        title.setAlignment(Qt.AlignCenter)
+        title.setStyleSheet("color: #EF4444; font-size: 22px; font-weight: 700;")
+
+        msg = QLabel(
+            "Your Lashary FBMarketSuite account access has been suspended.\n\n"
+            "Please contact customer support to resolve this issue and restore your account subscription."
+        )
+        msg.setObjectName("SubHeaderLabel")
+        msg.setWordWrap(True)
+        msg.setAlignment(Qt.AlignCenter)
+
+        card_layout.addWidget(title)
+        card_layout.addWidget(msg)
+        card_layout.addSpacing(10)
+
+        # Buttons
+        support_btn = QPushButton("Contact Support on WhatsApp")
+        support_btn.setObjectName("WhatsAppButton")
+        support_btn.clicked.connect(lambda: webbrowser.open(SUPPORT_WHATSAPP_BASE_URL))
+        card_layout.addWidget(support_btn)
+
+        refresh_btn = QPushButton("Refresh Account Status")
+        refresh_btn.setObjectName("SecondaryButton")
+        refresh_btn.clicked.connect(self.refresh_status_requested.emit)
+        card_layout.addWidget(refresh_btn)
+
+        signout_btn = QPushButton("Sign Out")
+        signout_btn.setObjectName("SecondaryButton")
+        signout_btn.clicked.connect(self.sign_out_requested.emit)
+        card_layout.addWidget(signout_btn)
+
+        main_layout.addWidget(card)

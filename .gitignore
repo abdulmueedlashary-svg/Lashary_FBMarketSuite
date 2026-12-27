@@ -1,0 +1,48 @@
+# Lashary FBMarketSuite .gitignore
+
+# Environment & Sensitive Credentials
+.env
+.env.*
+!.env.example
+client_secret*.json
+service-account*.json
+*.pem
+*.key
+
+# Dependencies & Build Directories
+functions/node_modules/
+node_modules/
+rust_app/target/
+rust_app/ui/dist/
+rust_app/ui/node_modules/
+.venv/
+venv/
+env/
+dist/
+build/
+*.egg-info/
+browser_profiles/
+profiles/
+/scratch/
+**/.lashary_automation_endpoint
+web/product_site/downloads/*.exe
+*.exe
+
+# Python Cache & Logs
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+*.log
+
+# OS & IDE Files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+profile/
+
+# Local review and deployment metadata
+/web/product_site/.wrangler/
+/Reference compititor softwares/

@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>MarketDesk Admin Portal — Lashary Softwares</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+
+  <!-- Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Enterprise Slate Styles -->
+  <link rel="stylesheet" href="css/styles.css" />
+
+  <!-- Lucide Icon Engine (Bundled Locally for 100% Offline & CDN Resilience) -->
+  <script src="js/lucide.min.js"></script>
+</head>
+<body>
+
+  <!-- ========================================================= -->
+  <!-- 1. AUTHENTICATION VIEW (Default if not logged in)        -->
+  <!-- ========================================================= -->
+  <div id="auth-wrapper" class="auth-wrapper">
+    <div class="auth-card">
+      <div class="auth-logo-center">
+        <img src="assets/app_icon.png" alt="MarketDesk" class="auth-logo-img" />
+        <h2>MarketDesk Admin</h2>
+        <p>Cloud Control Console v2.7.0 Atelier &bull; By Lashary Softwares</p>
+      </div>
+
+      <div id="login-error-banner" class="auth-error-banner"></div>
+
+      <form id="login-form">
+        <div class="form-group">
+          <label class="form-label" for="login-email">Admin Email Address</label>
+          <input
+            type="email"
+            id="login-email"
+            class="form-input"
+            placeholder="admin@domain.com"
+            required
+            autocomplete="email"
+          />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="login-password">Master Password</label>
+          <div class="password-input-wrap">
+            <input
+              type="password"
+              id="login-password"
+              class="form-input"
+              placeholder="••••••••••••"
+              required
+              autocomplete="current-password"
+            />
+            <button type="button" id="btn-toggle-pwd" class="btn-toggle-pwd" title="Show or hide password" aria-label="Toggle password visibility">
+              <i data-lucide="eye" style="width: 16px; height: 16px;"></i>
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" id="btn-login" class="btn-login">
+          <i data-lucide="lock" style="width: 15px; height: 15px;"></i>
+          <span>Sign in to Admin Portal</span>
+        </button>
+      </form>
+
+      <div style="margin-top: 22px; text-align: center; font-size: 11px; color: var(--text-muted); display: flex; align-items: center; justify-content: center; gap: 6px;">
+        <i data-lucide="shield-check" style="width: 13px; height: 13px; color: var(--accent-emerald);"></i>
+        <span>Protected by Firebase Cloud Auth &bull; 256-bit TLS</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- 2. MAIN APPLICATION SHELL (Shown when authenticated)     -->
+  <!-- ========================================================= -->
+  <div id="app-container" style="display: none; width: 100%; min-height: 100vh;">
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo-wrap">
+          <img src="assets/app_icon.png" alt="Logo" class="sidebar-logo-img" />
+        </div>
+        <div class="brand-text">
+          <h1>MarketDesk</h1>
+          <div class="brand-meta">
+            <span class="brand-tag">Cloud Admin</span>
+            <span class="brand-version">v2.7.0</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">Core Modules</div>
+        <a class="nav-link" data-tab="overview">
+          <i data-lucide="layout-dashboard"></i>
+          <span>Executive Overview</span>
+        </a>
+        <a class="nav-link active" data-tab="users">
+          <i data-lucide="users"></i>
+          <span>Users &amp; Licenses</span>
+          <span id="user-count-badge" class="nav-badge">0</span>
+        </a>
+        <a class="nav-link" data-tab="broadcasts">
+          <i data-lucide="radio"></i>
+          <span>In-App Broadcasts</span>
+        </a>
+        <a class="nav-link" data-tab="support">
+          <i data-lucide="message-square"></i>
+          <span>Support Inbox</span>
+          <span id="support-count-badge" class="nav-badge">0</span>
+        </a>
+        <a class="nav-link" data-tab="offers">
+          <i data-lucide="tag"></i>
+          <span>Offers &amp; Pricing</span>
+        </a>
+        <a class="nav-link" data-tab="selectors">
+          <i data-lucide="wrench"></i>
+          <span>Selector Patches</span>
+        </a>
+        <a class="nav-link" data-tab="telemetry">
+          <i data-lucide="activity"></i>
+          <span>Crash &amp; Diagnostics</span>
+          <span id="telemetry-count-badge" class="nav-badge" style="background: rgba(16, 185, 129, 0.16); color: var(--accent-emerald);">0</span>
+        </a>
+
+        <div class="nav-section-label">Infrastructure</div>
+        <a class="nav-link" data-tab="settings">
+          <i data-lucide="shield-check"></i>
+          <span>System &amp; Security</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="admin-pill">
+          <div id="admin-avatar-label" class="admin-avatar">A</div>
+          <div class="admin-details">
+            <div id="admin-email-label" class="admin-email">Admin</div>
+            <div class="admin-role">Superadmin</div>
+          </div>
+        </div>
+        <button id="btn-logout" class="btn-icon-logout" title="Sign Out">
+          <i data-lucide="log-out" style="width: 16px; height: 16px;"></i>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-wrapper">
+      <!-- Topbar Header -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="mobile-menu-btn" class="mobile-menu-btn" title="Toggle Menu">
+            <i data-lucide="menu" style="width: 18px; height: 18px;"></i>
+          </button>
+          <div class="breadcrumb-nav">
+            <span>Lashary Portal</span>
+            <span class="breadcrumb-separator">/</span>
+            <span id="breadcrumb-current" style="color: var(--text-primary); font-weight: 600;">Users &amp; Subscriptions</span>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div id="utc-clock-badge" class="utc-clock-badge" title="Live UTC System Clock">
+            <i data-lucide="clock" style="width: 13px; height: 13px; color: var(--accent-sky-light);"></i>
+            <span id="utc-clock-text">--:--:-- UTC</span>
+          </div>
+
+          <div class="live-indicator">
+            <span class="pulse-dot"></span>
+            LIVE SYNC
+          </div>
+
+          <button id="btn-refresh" class="btn-refresh" title="Sync latest data from Firebase">
+            <i data-lucide="refresh-cw" style="width: 14px; height: 14px;"></i>
+            <span>Sync Data</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Content Body -->
+      <main class="content-body">
+
+        <!-- =================================================== -->
+        <!-- TAB 1: EXECUTIVE OVERVIEW                           -->
+        <!-- =================================================== -->
+        <section id="tab-overview" class="tab-pane">
+          <!-- Summary Cards Row -->
+          <div class="stats-grid">
+            <div class="kpi-card">
+              <div class="kpi-info">
+                <h4>Total Accounts</h4>
+                <div id="kpi-total" class="kpi-val num">0</div>
+              </div>
+              <div class="kpi-icon-tile blue">
+                <i data-lucide="users"></i>
+              </div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-info">
+                <h4>Active Subscriptions</h4>
+                <div id="kpi-active" class="kpi-val num">0</div>
+              </div>
+              <div class="kpi-icon-tile green">
+                <i data-lucide="badge-check"></i>
+              </div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-info">
+                <h4>Pending Approvals</h4>
+                <div id="kpi-pending" class="kpi-val num">0</div>
+              </div>
+              <div class="kpi-icon-tile amber">
+                <i data-lucide="clock"></i>
+              </div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-info">
+                <h4>Suspended Accounts</h4>
+                <div id="kpi-suspended" class="kpi-val num">0</div>
+              </div>
+              <div class="kpi-icon-tile rose">
+                <i data-lucide="shield-alert"></i>
+              </div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-info">
+                <h4>Expired Licenses</h4>
+                <div id="kpi-expired" class="kpi-val num">0</div>
+              </div>
+              <div class="kpi-icon-tile purple">
+                <i data-lucide="calendar-x"></i>
+              </div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-info">
+                <h4>Est. Monthly MRR</h4>
+                <div id="kpi-mrr-pkr" class="kpi-val num" style="color: var(--accent-emerald);">Rs. 0</div>
+              </div>
+              <div class="kpi-icon-tile green">
+                <i data-lucide="trending-up"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- Real-Time Telemetry Bar -->
+          <div class="telemetry-strip">
+            <div class="telemetry-item">
+              <i data-lucide="database"></i>
+              <div class="telemetry-text">
+                <span class="telemetry-label">Cloud Firestore</span>
+                <span class="telemetry-value" style="color: var(--accent-emerald); display: flex; align-items: center; gap: 5px;">
+                  <span class="badge-dot" style="background: var(--accent-emerald);"></span>Operational
+                </span>
+              </div>
+            </div>
+            <div class="telemetry-item">
+              <i data-lucide="cloud"></i>
+              <div class="telemetry-text">
+                <span class="telemetry-label">Cloudflare Edge</span>
+                <span class="telemetry-value" style="color: var(--accent-sky-light); display: flex; align-items: center; gap: 5px;">
+                  <span class="badge-dot" style="background: var(--accent-sky-light);"></span>Global 0ms
+                </span>
+              </div>
+            </div>
+            <div class="telemetry-item">
+              <i data-lucide="shield-check"></i>
+              <div class="telemetry-text">
+                <span class="telemetry-label">Security Rules</span>
+                <span class="telemetry-value" style="color: var(--accent-emerald); display: flex; align-items: center; gap: 5px;">
+                  <span class="badge-dot" style="background: var(--accent-emerald);"></span>Zero-Trust Active
+                </span>
+              </div>
+            </div>
+            <div class="telemetry-item">
+              <i data-lucide="radio"></i>
+              <div class="telemetry-text">
+                <span class="telemetry-label">Broadcast Hub</span>
+                <span id="telemetry-broadcast-status" class="telemetry-value" style="color: var(--accent-emerald); display: flex; align-items: center; gap: 5px;">
+                  <span class="badge-dot" style="background: var(--accent-emerald);"></span>Ready
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Management Quick Actions -->
+          <div class="panel">
+            <div class="panel-header">
+              <div class="panel-header-title">
+                <i data-lucide="command" style="width: 18px; height: 18px; color: var(--accent-sky-light);"></i>
+                <div>
+                  <h3>Admin Management Hub</h3>
+                  <p>Real-time system telemetry and quick navigation shortcuts</p>
+                </div>
+              </div>
+            </div>
+            <div style="padding: 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;">
+              <div style="background: var(--bg-surface); padding: 20px; border-radius: var(--radius-md); border: 1px solid var(--border-card);">
+                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px;">
+                  <i data-lucide="users" style="width: 18px; height: 18px; color: var(--accent-sky-light);"></i>
+                  <h4 style="font-size: 14px; font-weight: 700; color: var(--text-primary);">License Lifecycle Control</h4>
+                </div>
+                <p style="font-size: 12.5px; color: var(--text-secondary); line-height: 1.5; margin-bottom: 16px;">
+                  Instantly approve demo accounts, extend active plans by 7/30/90 days, or lock delinquent users with custom suspension causes.
+                </p>
+                <button class="btn-primary" id="btn-quick-manage-users">
+                  <span>Manage Users</span>
+                  <i data-lucide="arrow-right" style="width: 14px; height: 14px;"></i>
+                </button>
+              </div>
+
+              <div style="background: var(--bg-surface); padding: 20px; border-radius: var(--radius-md); border: 1px solid var(--border-card);">
+                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px;">
+                  <i data-lucide="radio" style="width: 18px; height: 18px; color: var(--accent-sky-light);"></i>
+                  <h4 style="font-size: 14px; font-weight: 700; color: var(--text-primary);">In-App Broadcasts</h4>
+                </div>
+                <p style="font-size: 12.5px; color: var(--text-secondary); line-height: 1.5; margin-bottom: 16px;">
+                  Send critical alerts, software update notifications, or maintenance schedules directly to all active desktop applications.
+                </p>
+                <button class="btn-secondary" id="btn-quick-manage-broadcasts">
+                  <span>Manage Broadcasts</span>
+                  <i data-lucide="arrow-right" style="width: 14px; height: 14px;"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =================================================== -->
+        <!-- TAB 2: USERS & LICENSES (DEFAULT ACTIVE)            -->
+        <!-- =================================================== -->
+        <section id="tab-users" class="tab-pane active">
+          <!-- Summary Mini-Cards Row -->
+          <div class="stats-grid">
+            <div class="kpi-card">
+              <div class="kpi-info">
+                <h4>Total Users</h4>
+                <div class="kpi-val num" id="kpi-total-sub">0</div>
+              </div>
+              <div class="kpi-icon-tile blue">
+                <i data-lucide="users"></i>
+              </div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-info">
+                <h4>Active</h4>
+                <div class="kpi-val num" id="kpi-active-sub">0</div>
+              </div>
+              <div class="kpi-icon-tile green">
+                <i data-lucide="badge-check"></i>
+              </div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-info">
+                <h4>Pending</h4>
+                <div class="kpi-val num" id="kpi-pending-sub">0</div>
+              </div>
+              <div class="kpi-icon-tile amber">
+                <i data-lucide="clock"></i>
+              </div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-info">
+                <h4>Suspended</h4>
+                <div class="kpi-val num" id="kpi-suspended-sub">0</div>
+              </div>
+              <div class="kpi-icon-tile rose">
+                <i data-lucide="shield-alert"></i>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <div class="panel-header-title">
+                <i data-lucide="shield" style="width: 20px; height: 20px; color: var(--accent-sky-light);"></i>
+                <div>
+                  <h3>Registered Accounts &amp; Hardware Licenses</h3>
+                  <p>1-Click demo activation, subscription extensions, HWID binding, and suspension enforcement</p>
+                </div>
+              </div>
+
+              <div class="panel-controls">
+                <div class="search-wrapper">
+                  <i data-lucide="search" class="search-icon-svg"></i>
+                  <input
+                    type="text"
+                    id="search-input"
+                    class="search-input"
+                    placeholder="Search email, UID, HWID... (Ctrl+K)"
+                  />
+                  <button id="search-clear-btn" class="search-clear-btn" title="Clear search">&times;</button>
+                </div>
+
+                <div class="filter-pills">
+                  <button class="pill-btn active" data-filter="all">All <span class="pill-counter" id="pill-cnt-all">0</span></button>
+                  <button class="pill-btn" data-filter="active">Active <span class="pill-counter" id="pill-cnt-active">0</span></button>
+                  <button class="pill-btn" data-filter="pending">Pending <span class="pill-counter" id="pill-cnt-pending">0</span></button>
+                  <button class="pill-btn" data-filter="suspended">Suspended <span class="pill-counter" id="pill-cnt-suspended">0</span></button>
+                  <button class="pill-btn" data-filter="expired">Expired <span class="pill-counter" id="pill-cnt-expired">0</span></button>
+                </div>
+
+                <button id="btn-export-csv" class="btn-export-csv" title="Export currently filtered accounts to CSV">
+                  <i data-lucide="download" style="width: 14px; height: 14px;"></i>
+                  <span>Export CSV</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>User Identity</th>
+                    <th>Status &amp; Cause</th>
+                    <th>Plan / Seats</th>
+                    <th>Subscription Expiry</th>
+                    <th>Authorized HWIDs</th>
+                    <th>Management Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="user-table-body">
+                  <tr>
+                    <td colspan="6" style="text-align: center; padding: 48px; color: var(--text-muted);">
+                      <div style="display: flex; flex-direction: column; align-items: center; gap: 12px;">
+                        <i data-lucide="loader" class="spinning" style="width: 24px; height: 24px; color: var(--accent-sky);"></i>
+                        <span>Connecting to Firebase Cloud Firestore...</span>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- =================================================== -->
+        <!-- TAB 3: IN-APP BROADCASTS                            -->
+        <!-- =================================================== -->
+        <section id="tab-broadcasts" class="tab-pane">
+          <div class="broadcast-grid">
+            <!-- Composer Form -->
+            <div class="panel">
+              <div class="panel-header">
+                <div class="panel-header-title">
+                  <i data-lucide="send" style="width: 18px; height: 18px; color: var(--accent-sky-light);"></i>
+                  <div>
+                    <h3>Publish In-App Announcement</h3>
+                    <p>Broadcast alerts, software update notices, and maintenance messages</p>
+                  </div>
+                </div>
+              </div>
+
+              <div style="padding: 24px;">
+                <form id="broadcast-form">
+                  <div class="form-group">
+                    <label class="form-label" for="bc-title">Announcement Title *</label>
+                    <input type="text" id="bc-title" class="form-input" placeholder="e.g. MarketDesk v2.5.0 Available" required />
+                  </div>
+
+                  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+                    <div class="form-group">
+                      <label class="form-label" for="bc-type">Notice Category</label>
+                      <select id="bc-type" class="form-select">
+                        <option value="update">🚀 Software Update</option>
+                        <option value="maintenance">🛠️ Maintenance Window</option>
+                        <option value="alert">⚠️ Critical Alert</option>
+                        <option value="news">📰 General News</option>
+                      </select>
+                    </div>
+
+                    <div class="form-group">
+                      <label class="form-label" for="bc-version">Target Version</label>
+                      <input type="text" id="bc-version" class="form-input" placeholder="e.g. 2.5.0 or All" value="2.5.0" />
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="bc-url">Download / Action URL</label>
+                    <input type="url" id="bc-url" class="form-input" placeholder="https://lasharysoftwares.online" value="https://lasharysoftwares.online" />
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="bc-message">Message Body / Release Notes *</label>
+                    <textarea id="bc-message" class="form-textarea" rows="4" placeholder="Describe the updates, bug fixes, or maintenance instructions for users..." required></textarea>
+                  </div>
+
+                  <div style="margin-bottom: 20px; display: flex; flex-direction: column; gap: 10px;">
+                    <label style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-primary); cursor: pointer;">
+                      <input type="checkbox" id="bc-mandatory" />
+                      <span><strong>Mandatory Enforcement:</strong> Require users to acknowledge or update</span>
+                    </label>
+
+                    <label style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-primary); cursor: pointer;">
+                      <input type="checkbox" id="bc-active" checked />
+                      <span><strong>Active Status:</strong> Broadcast immediately to all desktop clients</span>
+                    </label>
+                  </div>
+
+                  <div style="display: flex; gap: 10px;">
+                    <button type="submit" id="btn-publish-broadcast" class="btn-primary" style="flex: 1; justify-content: center;">
+                      <i data-lucide="send" style="width: 15px; height: 15px;"></i>
+                      <span>Publish Announcement</span>
+                    </button>
+                    <button type="button" id="btn-discard-broadcast" class="btn-secondary" style="justify-content: center;" title="Discard unsaved local edits and reload from cloud">
+                      <i data-lucide="rotate-ccw" style="width: 15px; height: 15px;"></i>
+                      <span>Discard Edits</span>
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <!-- Desktop Client Notification Simulator -->
+            <div class="panel">
+              <div class="panel-header">
+                <div class="panel-header-title">
+                  <i data-lucide="monitor" style="width: 18px; height: 18px; color: var(--accent-sky-light);"></i>
+                  <div>
+                    <h3>Desktop Client Simulator</h3>
+                    <p>Live interactive preview of the announcement in MarketDesk</p>
+                  </div>
+                </div>
+                <button id="btn-toggle-broadcast-active" class="btn-secondary" style="font-size: 12px; padding: 6px 12px;">
+                  <i data-lucide="power" style="width: 13px; height: 13px;"></i>
+                  <span>Toggle Active</span>
+                </button>
+              </div>
+
+              <div style="padding: 20px;">
+                <div class="desktop-simulator-window">
+                  <div class="simulator-titlebar">
+                    <div class="sim-traffic-lights">
+                      <span class="sim-dot red"></span>
+                      <span class="sim-dot yellow"></span>
+                      <span class="sim-dot green"></span>
+                    </div>
+                    <span class="sim-window-title">MarketDesk v2.5.0 by Lashary Softwares — Client Simulator</span>
+                  </div>
+                  <div class="sim-content-area">
+                    <div id="broadcast-live-preview">
+                      <p style="color: var(--text-muted); font-size: 13px;">Loading broadcast preview...</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div style="margin-top: 20px; padding: 16px; background: var(--bg-surface); border: 1px solid var(--border-card); border-radius: var(--radius-sm);">
+                  <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px;">
+                    <i data-lucide="radio" style="width: 15px; height: 15px; color: var(--accent-sky-light);"></i>
+                    <h5 style="font-size: 12.5px; font-weight: 700; color: var(--text-primary);">Real-Time Broadcast Telemetry</h5>
+                  </div>
+                  <p style="font-size: 11.5px; color: var(--text-secondary); line-height: 1.45;">
+                    The desktop client syncs <code>broadcasts/latest</code> from Firestore on application launch and during background heartbeats. When active, critical alerts trigger banner or modal popups to all active users.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =================================================== -->
+        <!-- TAB 3B: CRASH & DIAGNOSTICS RADAR                   -->
+        <!-- =================================================== -->
+        <section id="tab-telemetry" class="tab-pane">
+          <!-- Summary Mini-Cards Row -->
+          <div class="stats-grid">
+            <div class="kpi-card">
+              <div class="kpi-info">
+                <h4>Total Crashes</h4>
+                <div class="kpi-val num" id="kpi-total-crashes">0</div>
+              </div>
+              <div class="kpi-icon-tile rose">
+                <i data-lucide="alert-triangle"></i>
+              </div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-info">
+                <h4>Unique Affected PCs</h4>
+                <div class="kpi-val num" id="kpi-unique-pcs">0</div>
+              </div>
+              <div class="kpi-icon-tile amber">
+                <i data-lucide="laptop"></i>
+              </div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-info">
+                <h4>Unresolved Issues</h4>
+                <div class="kpi-val num" id="kpi-unresolved-crashes">0</div>
+              </div>
+              <div class="kpi-icon-tile purple">
+                <i data-lucide="bug"></i>
+              </div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-info">
+                <h4>Crash-Free Rate</h4>
+                <div class="kpi-val num" id="kpi-health-score" style="color: var(--accent-emerald);">99.8%</div>
+              </div>
+              <div class="kpi-icon-tile green">
+                <i data-lucide="shield-check"></i>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <div class="panel-header-title">
+                <i data-lucide="activity" style="width: 20px; height: 20px; color: var(--accent-purple);"></i>
+                <div>
+                  <h3>Live Crash Telemetry &amp; Hardware Diagnostics Radar</h3>
+                  <p>Real-time telemetry stream from desktop instances: CPU, RAM, GPU, OS specs, and exception stack traces</p>
+                </div>
+              </div>
+
+              <div class="panel-controls">
+                <div class="search-wrapper">
+                  <i data-lucide="search" class="search-icon-svg"></i>
+                  <input
+                    type="text"
+                    id="telemetry-search-input"
+                    class="search-input"
+                    placeholder="Search error, module, hardware..."
+                  />
+                  <button id="telemetry-search-clear" class="search-clear-btn" title="Clear search">&times;</button>
+                </div>
+                <button id="btn-refresh-telemetry" class="btn-secondary" title="Refresh Telemetry">
+                  <i data-lucide="rotate-cw" style="width: 14px; height: 14px;"></i>
+                  <span>Refresh</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="data-table" id="telemetry-table">
+                <thead>
+                  <tr>
+                    <th>Timestamp</th>
+                    <th>Device &amp; Specs</th>
+                    <th>Error Type</th>
+                    <th>Message &amp; Origin</th>
+                    <th>Version</th>
+                    <th>Status</th>
+                    <th>Inspect</th>
+                  </tr>
+                </thead>
+                <tbody id="telemetry-table-body">
+                  <tr>
+                    <td colspan="7" style="text-align: center; padding: 48px; color: var(--text-muted);">
+                      <i data-lucide="loader" class="spin" style="width: 24px; height: 24px; margin-bottom: 12px; display: inline-block;"></i>
+                      <div>Loading live crash telemetry stream...</div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- =================================================== -->
+        <!-- TAB 3C: LIVE SUPPORT INBOX (supportThreads)         -->
+        <!-- =================================================== -->
+        <section id="tab-support" class="tab-pane">
+          <div class="broadcast-grid">
+            <div class="panel">
+              <div class="panel-header">
+                <div class="panel-header-title">
+                  <i data-lucide="message-square" style="width: 18px; height: 18px; color: var(--accent-emerald);"></i>
+                  <div>
+                    <h3>Customer Support Threads</h3>
+                    <p>Live messages sent directly from MarketDesk desktop apps</p>
+                  </div>
+                </div>
+                <button id="btn-refresh-support" class="btn-secondary" style="font-size: 12px; padding: 6px 12px;">
+                  <i data-lucide="refresh-cw" style="width: 13px; height: 13px;"></i>
+                  <span>Refresh</span>
+                </button>
+              </div>
+              <div id="support-threads-list" style="padding: 16px; display: flex; flex-direction: column; gap: 10px; max-height: 520px; overflow-y: auto;">
+                <p style="color: var(--text-muted); font-size: 13px;">Loading support threads...</p>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <div class="panel-header-title">
+                  <i data-lucide="send" style="width: 18px; height: 18px; color: var(--accent-emerald);"></i>
+                  <div>
+                    <h3 id="support-active-title">Select a Thread</h3>
+                    <p id="support-active-sub">Reply straight to the user's desktop Support Chat</p>
+                  </div>
+                </div>
+              </div>
+              <div style="padding: 16px; display: flex; flex-direction: column; gap: 12px;">
+                <div id="support-messages-box" style="min-height: 320px; max-height: 380px; overflow-y: auto; background: var(--bg-surface); border: 1px solid var(--border-card); border-radius: var(--radius-sm); padding: 14px; display: flex; flex-direction: column; gap: 10px;">
+                  <p style="color: var(--text-muted); font-size: 12.5px;">Click any customer thread on the left to inspect conversation history.</p>
+                </div>
+                <form id="support-reply-form" style="display: flex; gap: 10px;">
+                  <input type="text" id="support-reply-input" class="form-input" placeholder="Type a helpful reply to send to the desktop app..." style="flex: 1;" />
+                  <button type="submit" class="btn-primary">
+                    <i data-lucide="send" style="width: 14px; height: 14px;"></i>
+                    <span>Send Reply</span>
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =================================================== -->
+        <!-- TAB 3D: OFFERS & PRICING MANAGER (Go/Pro/Pro+/Max)  -->
+        <!-- =================================================== -->
+        <section id="tab-offers" class="tab-pane">
+          <div class="panel">
+            <div class="panel-header">
+              <div class="panel-header-title">
+                <i data-lucide="tag" style="width: 18px; height: 18px; color: var(--accent-emerald);"></i>
+                <div>
+                  <h3>Live Pricing, 24h Flash Drops &amp; Promo Manager</h3>
+                  <p>Controls MarketDesk v2.5.0 Go · Pro · Pro+ · Max promos in Firestore and exports GitHub pricing_offers.json</p>
+                </div>
+              </div>
+              <div style="display: flex; gap: 10px;">
+                <button id="btn-download-offers-json" class="btn-secondary">
+                  <i data-lucide="download" style="width: 14px; height: 14px;"></i>
+                  <span>Export pricing_offers.json</span>
+                </button>
+                <button id="btn-save-offers-cloud" class="btn-primary">
+                  <i data-lucide="cloud-upload" style="width: 14px; height: 14px;"></i>
+                  <span>Publish to Cloud</span>
+                </button>
+              </div>
+            </div>
+            <div style="padding: 22px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px;">
+              <div class="form-group">
+                <label class="form-label">Banner Badge</label>
+                <input id="off-banner" class="form-input" value="FLASH DROP • 20% OFF — Go Rs. 999/mo" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Default Launch Discount (%)</label>
+                <input id="off-discount" type="number" class="form-input" value="20" min="0" max="60" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Go Flash Price (PKR)</label>
+                <input id="off-go-pkr" type="number" class="form-input" value="999" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Flash Window (Hours)</label>
+                <input id="off-hours" type="number" class="form-input" value="24" min="1" max="168" />
+              </div>
+              <div class="form-group" style="grid-column: 1 / -1;">
+                <label class="form-label">Full Offers &amp; Promo Codes JSON (FLASH20, VIP35, SWITCH50, Email Cohorts)</label>
+                <textarea id="off-json-editor" class="form-textarea mono" rows="13" style="font-size: 12px;"></textarea>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =================================================== -->
+        <!-- TAB 3E: SELECTOR HOT-PATCHES (6 PLATFORMS)          -->
+        <!-- =================================================== -->
+        <section id="tab-selectors" class="tab-pane">
+          <div class="panel">
+            <div class="panel-header">
+              <div class="panel-header-title">
+                <i data-lucide="wrench" style="width: 18px; height: 18px; color: var(--accent-emerald);"></i>
+                <div>
+                  <h3>Emergency DOM Selector Hot-Patches</h3>
+                  <p>Push instant selector updates for Facebook Marketplace, Instagram, YouTube Shorts, TikTok &amp; X</p>
+                </div>
+              </div>
+              <div style="display: flex; gap: 10px;">
+                <button id="btn-download-selectors-json" class="btn-secondary">
+                  <i data-lucide="download" style="width: 14px; height: 14px;"></i>
+                  <span>Export manifest.json</span>
+                </button>
+                <button id="btn-save-selectors-cloud" class="btn-primary">
+                  <i data-lucide="shield-check" style="width: 14px; height: 14px;"></i>
+                  <span>Publish Hot-Patch</span>
+                </button>
+              </div>
+            </div>
+            <div style="padding: 22px;">
+              <textarea id="sel-json-editor" class="form-textarea mono" rows="16" style="font-size: 12px;"></textarea>
+            </div>
+          </div>
+        </section>
+
+        <!-- =================================================== -->
+        <!-- TAB 4: SYSTEM & SECURITY                           -->
+        <!-- =================================================== -->
+        <section id="tab-settings" class="tab-pane">
+          <div class="panel">
+            <div class="panel-header">
+              <div class="panel-header-title">
+                <i data-lucide="shield-check" style="width: 20px; height: 20px; color: var(--accent-emerald);"></i>
+                <div>
+                  <h3>Authorized Superadministrators</h3>
+                  <p>Only verified administrative credentials can access the MarketDesk Admin Console</p>
+                </div>
+              </div>
+            </div>
+            <div style="padding: 24px;">
+              <div style="display: flex; flex-direction: column; gap: 12px; max-width: 600px;">
+                <div style="display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; background: var(--bg-surface); border: 1px solid var(--border-card); border-radius: var(--radius-sm);">
+                  <div style="display: flex; align-items: center; gap: 12px;">
+                    <div class="admin-avatar" style="width: 32px; height: 32px; font-size: 12px;">E</div>
+                    <div>
+                      <div style="font-size: 13.5px; font-weight: 700; color: var(--text-primary);">errorcodelagfix@gmail.com</div>
+                      <div style="font-size: 11px; color: var(--accent-emerald); display: flex; align-items: center; gap: 4px;">
+                        <i data-lucide="check" style="width: 11px; height: 11px;"></i> Superadmin &bull; Full Master Access
+                      </div>
+                    </div>
+                  </div>
+                  <span class="badge badge-active"><span class="badge-dot"></span>Authorized</span>
+                </div>
+
+                <div style="display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; background: var(--bg-surface); border: 1px solid var(--border-card); border-radius: var(--radius-sm);">
+                  <div style="display: flex; align-items: center; gap: 12px;">
+                    <div class="admin-avatar" style="width: 32px; height: 32px; font-size: 12px;">A</div>
+                    <div>
+                      <div style="font-size: 13.5px; font-weight: 700; color: var(--text-primary);">aswadammar3029@gmail.com</div>
+                      <div style="font-size: 11px; color: var(--accent-emerald); display: flex; align-items: center; gap: 4px;">
+                        <i data-lucide="check" style="width: 11px; height: 11px;"></i> Superadmin &bull; Full Master Access
+                      </div>
+                    </div>
+                  </div>
+                  <span class="badge badge-active"><span class="badge-dot"></span>Authorized</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <div class="panel-header-title">
+                <i data-lucide="server" style="width: 20px; height: 20px; color: var(--accent-purple);"></i>
+                <div>
+                  <h3>Cloudflare Edge &amp; Deployment Metadata</h3>
+                  <p>Production hosting, CDN architecture, and cloud connection details</p>
+                </div>
+              </div>
+            </div>
+            <div style="padding: 24px;">
+              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px;">
+                <div style="background: var(--bg-surface); padding: 16px; border-radius: var(--radius-sm); border: 1px solid var(--border-card);">
+                  <div style="font-size: 11px; color: var(--text-muted); text-transform: uppercase; display: flex; align-items: center; gap: 5px;">
+                    <i data-lucide="globe" style="width: 12px; height: 12px;"></i> Edge Domain
+                  </div>
+                  <div style="font-size: 13.5px; font-weight: 700; color: var(--accent-purple); margin-top: 6px; font-family: var(--font-mono);">lasharyadminportal.pages.dev</div>
+                </div>
+
+                <div style="background: var(--bg-surface); padding: 16px; border-radius: var(--radius-sm); border: 1px solid var(--border-card);">
+                  <div style="font-size: 11px; color: var(--text-muted); text-transform: uppercase; display: flex; align-items: center; gap: 5px;">
+                    <i data-lucide="database" style="width: 12px; height: 12px;"></i> Firebase Project
+                  </div>
+                  <div style="font-size: 13.5px; font-weight: 700; color: var(--text-primary); margin-top: 6px; font-family: var(--font-mono);">lashary-fbmarketsuite</div>
+                </div>
+
+                <div style="background: var(--bg-surface); padding: 16px; border-radius: var(--radius-sm); border: 1px solid var(--border-card);">
+                  <div style="font-size: 11px; color: var(--text-muted); text-transform: uppercase; display: flex; align-items: center; gap: 5px;">
+                    <i data-lucide="lock" style="width: 12px; height: 12px;"></i> Security Protocol
+                  </div>
+                  <div style="font-size: 13.5px; font-weight: 700; color: var(--accent-emerald); margin-top: 6px;">Zero-Trust Domain Restriction</div>
+                </div>
+
+                <div style="background: var(--bg-surface); padding: 16px; border-radius: var(--radius-sm); border: 1px solid var(--border-card);">
+                  <div style="font-size: 11px; color: var(--text-muted); text-transform: uppercase; display: flex; align-items: center; gap: 5px;">
+                    <i data-lucide="cpu" style="width: 12px; height: 12px;"></i> Production Version
+                  </div>
+                  <div style="font-size: 13.5px; font-weight: 700; color: var(--accent-emerald); margin-top: 6px; font-family: var(--font-mono);">v2.7.0 Atelier</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- 3. MODAL OVERLAY (Universal reusable modal)              -->
+  <!-- ========================================================= -->
+  <div id="modal-overlay" class="modal-overlay">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="modal-title" class="modal-title">Action Dialog</h3>
+        <button id="modal-close-btn" class="btn-close-modal" aria-label="Close dialog">&times;</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+      <div id="modal-footer" class="modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- 4. TOAST CONTAINER                                        -->
+  <!-- ========================================================= -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Main Application Script (ES Module) -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

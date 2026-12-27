@@ -1,0 +1,60 @@
+MARKETDESK — THIRD-PARTY OPEN-SOURCE SOFTWARE NOTICES
+Copyright (c) 2026 Lashary Softwares (Abdul Mueed Lashary & Aswad Ammar Lashary).
+All rights reserved for MarketDesk proprietary source code, branding, and assets.
+
+This product incorporates or interacts with the following third-party open-source components.
+Full license texts are provided below where required by license terms.
+
+================================================================================
+1. MPL-2.0 LICENSED COMPONENTS (Weak Copyleft — Source Availability Notice)
+================================================================================
+The following unmodified libraries are licensed under the Mozilla Public License 2.0:
+- mediabunny (v1.66.8) — https://github.com/Vanilagy/mediabunny
+- cssparser (v0.38.0) — https://github.com/servo/rust-cssparser
+- cssparser-macros (v0.7.1) — https://github.com/servo/rust-cssparser
+- dtoa-short (v0.3.5) — https://github.com/servo/dtoa-short
+- option-ext (v0.2.0) — https://github.com/soc/option-ext
+- selectors (v0.41.0) — https://github.com/servo/stylo
+
+Under MPL-2.0 Section 3.3, these unmodified components are combined with proprietary
+code as a Larger Work. Source code for each MPL-2.0 component is publicly available
+at the upstream URLs listed above and upon request from Lashary Softwares.
+Full MPL-2.0 text: https://www.mozilla.org/en-US/MPL/2.0/
+
+================================================================================
+2. SIL OPEN FONT LICENSE 1.1 (OFL-1.1) FONTS
+================================================================================
+- Plus Jakarta Sans (@fontsource-variable/plus-jakarta-sans v5.3.1) — Copyright Tokotype Foundry
+- Instrument Sans (@fontsource-variable/instrument-sans v5.3.1) — Copyright Instrument
+- JetBrains Mono (@fontsource-variable/jetbrains-mono v5.3.1) — Copyright JetBrains s.r.o.
+
+These fonts are licensed under the SIL Open Font License, Version 1.1.
+Full OFL-1.1 text: https://openfontlicense.org/
+
+================================================================================
+3. MIT / APACHE-2.0 / BSD-3-CLAUSE / ISC / UNLICENSE / UNICODE-3.0 / CDLA-2.0
+================================================================================
+Rust & Tauri Ecosystem:
+- Tauri v2, tauri-plugin-single-instance (MIT OR Apache-2.0)
+- Tokio, tokio-util, tokio-tungstenite, futures-util (MIT / Apache-2.0)
+- Serde, serde_json, chrono, regex, uuid, url, urlencoding, rand, base64, flate2, sha2 (MIT OR Apache-2.0)
+- rusqlite (MIT) & SQLite (Public Domain)
+- reqwest, rustls, webpki-roots (MIT / Apache-2.0 / CDLA-Permissive-2.0)
+- ed25519-dalek (BSD-3-Clause), zeroize (MIT OR Apache-2.0)
+- image, sysinfo, windows-sys, winreg, rfd (MIT OR Apache-2.0), walkdir (Unlicense OR MIT)
+- icu_* / zerovec / tinystr / litemap / unicode-ident (Unicode-3.0 / MIT / Apache-2.0)
+
+Frontend Ecosystem:
+- React, React DOM, Vite, Tailwind CSS, Sonner, Three.js (MIT)
+- Lucide React (ISC)
+- TypeScript (Apache-2.0)
+
+================================================================================
+4. EXTERNAL OPTIONAL USER-INSTALLED TOOLS & ASSET PROVIDERS
+================================================================================
+- Blender (GPL-3.0) — Executed strictly out-of-process as a separate user-installed
+  application via local IPC when present on the system. https://www.blender.org/
+- FFmpeg (LGPL/GPL) — Executed strictly out-of-process as a separate CLI binary.
+  https://ffmpeg.org/
+- Poly Haven API (https://api.polyhaven.com) — Powered by Poly Haven. Downloaded
+  3D models, HDRIs, and PBR textures are CC0 1.0 Universal (Public Domain).

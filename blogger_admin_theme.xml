@@ -1,0 +1,734 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html b:css='false' b:responsive='true' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/schemas/blogger/2010/b' xmlns:data='http://www.google.com/schemas/blogger/2010/data' xmlns:expr='http://www.google.com/schemas/blogger/2010/expr'>
+<head>
+  <b:include data='blog' name='all-head-content'/>
+  <title>Lashary Softwares — Secure Admin Dashboard</title>
+  <meta content='width=device-width, initial-scale=1.0' name='viewport'/>
+  <link href='https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap' rel='stylesheet'/>
+  
+  <b:skin><![CDATA[
+    /* ==========================================================================
+       LASHARY SOFTWARES — ULTRA-CLEAN SECURE ADMIN DASHBOARD (SUPER EASY UI)
+       ========================================================================== */
+    :root {
+      --bg-dark: #07090E;
+      --bg-card: #0F172A;
+      --bg-card-hover: #1E293B;
+      --border-color: #1E293B;
+      --border-bright: #334155;
+      --primary-blue: #38BDF8;
+      --primary-purple: #8B5CF6;
+      --primary-glow: rgba(56, 189, 248, 0.25);
+      --accent-green: #10B981;
+      --accent-green-bg: rgba(16, 185, 129, 0.15);
+      --accent-amber: #F59E0B;
+      --accent-amber-bg: rgba(245, 158, 11, 0.15);
+      --accent-red: #EF4444;
+      --accent-red-bg: rgba(239, 68, 68, 0.15);
+      --text-main: #F8FAFC;
+      --text-secondary: #CBD5E1;
+      --text-muted: #64748B;
+      --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: var(--font-family); }
+    html, body { background-color: #07090E !important; color: #F8FAFC !important; line-height: 1.6; min-height: 100vh; font-family: 'Inter', sans-serif; }
+    a { color: #38BDF8; text-decoration: none; transition: all 0.2s ease; }
+    a:hover { color: #7DD3FC; text-decoration: underline; }
+
+    /* Top Navigation Bar */
+    .topnav { background-color: #0F172A; border-bottom: 1px solid #1E293B; position: sticky; top: 0; z-index: 1000; padding: 0 24px; }
+    .topnav-inner { max-width: 1320px; margin: 0 auto; height: 64px; display: flex; align-items: center; justify-content: space-between; }
+    .brand-logo { display: flex; align-items: center; gap: 10px; font-size: 19px; font-weight: 800; color: #F8FAFC; letter-spacing: -0.5px; }
+    .brand-badge { background: linear-gradient(135deg, #0284C7, #2563EB); color: #FFF; font-size: 10px; font-weight: 800; padding: 2px 8px; border-radius: 20px; text-transform: uppercase; letter-spacing: 0.5px; }
+    .nav-links { display: flex; gap: 14px; list-style: none; align-items: center; }
+
+    /* Layout & Cards */
+    .app-container { max-width: 1320px; margin: 28px auto; padding: 0 24px; }
+    .hero-banner { background: linear-gradient(135deg, #0F172A, #1E293B); border: 1px solid #334155; border-radius: 16px; padding: 24px 28px; margin-bottom: 24px; position: relative; overflow: hidden; }
+    .hero-banner::after { content: ''; position: absolute; top: -50%; right: -20%; width: 300px; height: 300px; background: radial-gradient(circle, rgba(56, 189, 248, 0.25) 0%, transparent 70%); pointer-events: none; }
+    .hero-title { font-size: 22px; font-weight: 800; color: #F8FAFC; margin-bottom: 4px; }
+    .hero-subtitle { font-size: 13px; color: #CBD5E1; max-width: 750px; }
+
+    .admin-card { background-color: #0F172A; border: 1px solid #1E293B; border-radius: 14px; padding: 22px 24px; margin-bottom: 24px; box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5); }
+    .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid #1E293B; }
+    .card-title { font-size: 16px; font-weight: 700; color: #F8FAFC; display: flex; align-items: center; gap: 10px; }
+
+    /* Form Controls */
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 16px; }
+    .input-group { display: flex; flex-direction: column; gap: 6px; }
+    .input-label { font-size: 12px; font-weight: 600; color: #CBD5E1; text-transform: uppercase; letter-spacing: 0.5px; }
+    input[type='text'], input[type='password'], input[type='number'], select { background-color: #07090E !important; border: 1px solid #334155 !important; border-radius: 8px !important; padding: 10px 14px !important; color: #F8FAFC !important; font-size: 13px !important; outline: none; transition: border 0.2s ease; width: 100%; }
+    input[type='text']:focus, input[type='password']:focus, input[type='number']:focus, select:focus { border-color: #38BDF8 !important; box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.25) !important; }
+
+    /* Buttons */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 14px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.2s ease; border: none; }
+    .btn-primary { background: linear-gradient(135deg, #0284C7, #2563EB) !important; color: #FFF !important; box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3); }
+    .btn-primary:hover { opacity: 0.95; transform: translateY(-1px); }
+    .btn-purple { background: linear-gradient(135deg, #7C3AED, #4F46E5) !important; color: #FFF !important; }
+    .btn-purple:hover { opacity: 0.95; transform: translateY(-1px); }
+    .btn-sync { background: linear-gradient(135deg, #10B981, #059669) !important; color: #FFF !important; font-weight: 700; }
+    .btn-sync:hover { opacity: 0.95; transform: translateY(-1px); }
+    .btn-demo { background-color: rgba(16, 185, 129, 0.15) !important; border: 1px solid #10B981 !important; color: #10B981 !important; }
+    .btn-demo:hover { background-color: rgba(16, 185, 129, 0.3) !important; }
+    .btn-danger { background-color: rgba(239, 68, 68, 0.15) !important; border: 1px solid #EF4444 !important; color: #EF4444 !important; }
+    .btn-danger:hover { background-color: rgba(239, 68, 68, 0.3) !important; }
+
+    /* Data Tables */
+    .table-wrapper { overflow-x: auto; margin-top: 10px; border: 1px solid #1E293B; border-radius: 10px; }
+    table { width: 100%; border-collapse: collapse; text-align: left; background-color: #0F172A; }
+    th { background-color: #07090E; padding: 12px 14px; font-size: 11px; font-weight: 700; color: #64748B; text-transform: uppercase; letter-spacing: 0.5px; border-bottom: 1px solid #1E293B; }
+    td { padding: 12px 14px; font-size: 13px; border-bottom: 1px solid #1E293B; color: #CBD5E1; }
+    tr:hover { background-color: #1E293B; }
+
+    /* Badges */
+    .status-badge { display: inline-block; padding: 3px 10px; border-radius: 12px; font-size: 11px; font-weight: 700; text-transform: uppercase; }
+    .status-active { background-color: rgba(16, 185, 129, 0.15); color: #10B981; border: 1px solid #10B981; }
+    .status-pending { background-color: rgba(245, 158, 11, 0.15); color: #F59E0B; border: 1px solid #F59E0B; }
+    .status-expired { background-color: rgba(239, 68, 68, 0.15); color: #EF4444; border: 1px solid #EF4444; }
+    .status-suspended { background-color: rgba(239, 68, 68, 0.15); color: #EF4444; border: 1px solid #EF4444; }
+
+    .actions-grid { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    /* Modal Backdrop & Content */
+    .modal-backdrop { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background-color: rgba(7, 9, 14, 0.85); backdrop-filter: blur(8px); display: none; justify-content: center; align-items: center; z-index: 9999; }
+    .modal-content { background-color: #0F172A; border: 1px solid #334155; border-radius: 16px; width: 100%; max-width: 560px; padding: 28px; box-shadow: 0 20px 40px rgba(0,0,0,0.6); max-height: 90vh; overflow-y: auto; }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid #1E293B; }
+    .modal-title { font-size: 18px; font-weight: 800; color: #38BDF8; }
+    .modal-close { background: none; border: none; color: #64748B; font-size: 20px; cursor: pointer; }
+    .modal-close:hover { color: #F8FAFC; }
+    .modal-body { display: flex; flex-direction: column; gap: 14px; margin-bottom: 20px; }
+
+    /* Login Screen Overlay */
+    .login-overlay { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background-color: #07090E; display: flex; justify-content: center; align-items: center; z-index: 10000; }
+    .login-card { background-color: #0F172A; border: 1px solid #334155; border-radius: 20px; width: 100%; max-width: 420px; padding: 36px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7); text-align: center; }
+    .login-title { font-size: 22px; font-weight: 800; color: #F8FAFC; margin-bottom: 6px; }
+    .login-subtitle { font-size: 13px; color: #64748B; margin-bottom: 24px; }
+
+    /* Loading Pulse Spinner */
+    @keyframes pulseSpin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    .spinner-icon { display: inline-block; width: 14px; height: 14px; border: 2px solid rgba(255,255,255,0.3); border-radius: 50%; border-top-color: #FFF; animation: pulseSpin 0.8s linear infinite; }
+
+    .app-footer { margin-top: 48px; padding: 32px 24px; border-top: 1px solid #1E293B; text-align: center; color: #64748B; font-size: 13px; }
+  ]]></b:skin>
+</head>
+<body>
+
+  <!-- ADMIN LOGIN OVERLAY SCREEN -->
+  <div class='login-overlay' id='login-screen'>
+    <div class='login-card'>
+      <div style='font-size: 36px; margin-bottom: 8px;'>🔒</div>
+      <div class='login-title'>Admin Portal Login</div>
+      <div class='login-subtitle'>OmniSeller — Central Admin Management (Lashary Softwares)</div>
+      <form onsubmit='submitAdminLogin(); return false;'>
+        <div style='display: flex; flex-direction: column; gap: 14px; text-align: left;'>
+          <div class='input-group'>
+            <label class='input-label'>Admin Email Address</label>
+            <input id='login-email' placeholder='admin@domain.com' type='text'/>
+          </div>
+          <div class='input-group'>
+            <label class='input-label'>Admin Password</label>
+            <input id='login-pass' placeholder='••••••••••••' type='password'/>
+          </div>
+          <div id='login-error' style='color: #EF4444; font-size: 12px; font-weight: 600; display: none; text-align: center;'>⚠️ Invalid email or password. Access Denied.</div>
+          <button class='btn btn-primary' id='login-btn' type='submit' style='padding: 12px; font-size: 14px; margin-top: 6px; width: 100%;'>Unlock Dashboard</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- DASHBOARD CONTENT (HIDDEN UNTIL LOGGED IN) -->
+  <div id='dashboard-content' style='display: none;'>
+    
+    <!-- TOP NAVIGATION BAR -->
+    <div class='topnav'>
+      <div class='topnav-inner'>
+        <div class='brand-logo'>
+          <span>⚡ Lashary Softwares</span>
+          <span class='brand-badge'>Admin Portal</span>
+        </div>
+        <ul class='nav-links'>
+          <li><span id='admin-status' style='font-size: 12px; font-weight: 700; color: #10B981;'>● Firebase Online</span></li>
+          <li><button class='btn btn-sync' onclick='loadUsers()'>↻ Refresh</button></li>
+          <li><button class='btn btn-danger' onclick='adminLogout()'>Logout</button></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- MAIN CONTAINER -->
+    <div class='app-container'>
+      
+      <div class='hero-banner'>
+        <div class='hero-title'>OmniSeller — Central Admin Control Panel</div>
+        <div class='hero-subtitle'>Real-time customer account management, instant 12h/24h free demo activations, monthly/annual plan approvals, and PC hardware seat control.</div>
+      </div>
+
+      <!-- SECTION 1: RECENT PENDING ACTIVATION REQUESTS -->
+      <div class='admin-card'>
+        <div class='card-header'>
+          <div class='card-title'>⚡ Recent Pending Activation Requests</div>
+          <button class='btn btn-purple' onclick="scrollToElement('section-all-users')">📋 Manage All Users</button>
+        </div>
+        <div class='table-wrapper'>
+          <table>
+            <thead>
+              <tr>
+                <th>User Name</th>
+                <th>Email Address</th>
+                <th>Account ID</th>
+                <th>Plan &amp; Cycle</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id='pending-table-body'>
+              <tr>
+                <td colspan='6' style='text-align: center; color: #64748B; padding: 24px;'>
+                  Connecting to Firestore live database...
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- SECTION 2: APPROVED HARDWARE DEVICE SEATS -->
+      <div class='admin-card'>
+        <div class='card-header'>
+          <div class='card-title'>💻 Approved Hardware Device Seats</div>
+        </div>
+        <div class='table-wrapper'>
+          <table>
+            <thead>
+              <tr>
+                <th>User Name &amp; Email</th>
+                <th>Account ID</th>
+                <th>Plan Limit</th>
+                <th>Approved Hardware Device IDs</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id='device-table-body'>
+              <tr>
+                <td colspan='5' style='text-align: center; color: #64748B; padding: 24px;'>
+                  Loading device authorizations...
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- SECTION 3: REALTIME FIREBASE USER CONTROL -->
+      <div class='admin-card' id='section-all-users'>
+        <div class='card-header'>
+          <div class='card-title'>👥 Realtime Firebase User Control</div>
+        </div>
+        <div class='form-grid' style='margin-bottom: 12px;'>
+          <input id='search-input' onkeyup='filterUsers()' placeholder='Search by name, email, account ID (ACC-), or Device ID (LFM-)...' type='text'/>
+        </div>
+        <div class='table-wrapper'>
+          <table>
+            <thead>
+              <tr>
+                <th>Account ID</th>
+                <th>User Name</th>
+                <th>Email</th>
+                <th>Plan &amp; Seats</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id='user-table-body'>
+              <tr>
+                <td colspan='6' style='text-align: center; color: #64748B; padding: 24px;'>
+                  Fetching live user documents...
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- EDIT & DEVICE APPROVAL MODAL -->
+    <div class='modal-backdrop' id='auth-modal'>
+      <div class='modal-content'>
+        <div class='modal-header'>
+          <div class='modal-title'>✏️ Edit &amp; Activate Customer Account</div>
+          <button class='modal-close' onclick='closeAuthModal()'>×</button>
+        </div>
+        <div class='modal-body'>
+          <div style='background: #07090E; padding: 12px 14px; border-radius: 8px; border: 1px solid #1E293B;'>
+            <strong id='modal-user-name' style='font-size: 15px; color: #F8FAFC;'>Customer Name</strong><br/>
+            <span id='modal-user-email' style='font-size: 12px; color: #64748B;'>email@example.com</span><br/>
+            <span id='modal-user-accid' style='font-size: 12px; color: #38BDF8; font-weight: 700;'>Account ID: ACC-00000000</span>
+          </div>
+          <div class='input-group'>
+            <label class='input-label'>Customer PC Device ID (authorizedDeviceIds)</label>
+            <input id='modal-device-id' placeholder='Paste customer Device ID here (e.g. LFM-27DE178BD934E893)...' type='text'/>
+          </div>
+          <div class='form-grid' style='margin-bottom: 0;'>
+            <div class='input-group'>
+              <label class='input-label'>Account Status</label>
+              <select id='modal-status-choice'>
+                <option value='active'>active (Approved)</option>
+                <option value='pending'>pending (Pending Approval)</option>
+                <option value='suspended'>suspended (Blocked)</option>
+                <option value='expired'>expired</option>
+              </select>
+            </div>
+            <div class='input-group'>
+              <label class='input-label'>Approved Seat Limit (<span id='current-seats-tag' style='color: #38BDF8;'>0 Seats</span>)</label>
+              <select id='modal-seat-choice' onchange='onSeatChoiceChanged()'>
+                <option value='1'>1 PC Seat</option>
+                <option value='2'>2 PC Seats</option>
+                <option value='3'>3 PC Seats</option>
+                <option value='4'>4 PC Seats</option>
+                <option value='5'>5 PC Seats</option>
+                <option value='6'>6 PC Seats</option>
+                <option value='7'>7 PC Seats</option>
+                <option value='8'>8 PC Seats</option>
+                <option value='9'>9 PC Seats</option>
+                <option value='10'>10 PC Seats</option>
+                <option value='custom'>Custom Seats (Enter Below)</option>
+              </select>
+            </div>
+          </div>
+          <div class='input-group' id='custom-seat-group' style='display: none;'>
+            <label class='input-label'>Enter Custom Seat Count</label>
+            <input id='modal-custom-seats' placeholder='e.g. 15' type='number'/>
+          </div>
+          <div class='form-grid' style='margin-bottom: 0;'>
+            <div class='input-group'>
+              <label class='input-label'>Billing Cycle</label>
+              <select id='modal-cycle-choice' onchange='onCycleChanged()'>
+                <option value='monthly'>monthly</option>
+                <option value='annual'>annual</option>
+                <option value='demo_24h'>demo_24h (24 Hours)</option>
+                <option value='demo_12h'>demo_12h (12 Hours)</option>
+              </select>
+            </div>
+            <div class='input-group'>
+              <label class='input-label'>Subscription Plan Name</label>
+              <input id='modal-plan-name' value='Solo' type='text'/>
+            </div>
+          </div>
+          <div class='input-group'>
+            <label class='input-label'>Quick Expiration Presets</label>
+            <div style='display: flex; gap: 8px; flex-wrap: wrap;'>
+              <button class='btn btn-demo' onclick="setPresetExpiration(24, 'hours')">⚡ 24h Demo</button>
+              <button class='btn btn-demo' onclick="setPresetExpiration(12, 'hours')">⚡ 12h Demo</button>
+              <button class='btn btn-primary' onclick="setPresetExpiration(30, 'days')">30 Days (1 Month)</button>
+              <button class='btn btn-primary' onclick="setPresetExpiration(365, 'days')">365 Days (1 Year)</button>
+            </div>
+          </div>
+          <div class='input-group'>
+            <label class='input-label'>Expiration ISO Timestamp (expiresAt)</label>
+            <input id='modal-expires-at' placeholder='YYYY-MM-DDTHH:MM:SSZ' type='text'/>
+          </div>
+        </div>
+        <div style='display: flex; gap: 10px; justify-content: flex-end;'>
+          <button class='btn' onclick='closeAuthModal()' style='background: #1E293B; color: #F8FAFC;'>Cancel</button>
+          <button class='btn btn-sync' id='save-btn' onclick='submitDeviceActivation()'>💾 Save &amp; Push to Firebase</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class='app-footer'>
+      <p>© 2026 Lashary Softwares. Official Admin Control Panel for FBMarketSuite. Developed by Abdul Mueed Lashary &amp; Aswad Ammar Lashary.</p>
+    </div>
+
+  </div>
+
+  <!-- HIDDEN SECTION REQUIRED BY BLOGGER LAYOUT COMPILER -->
+  <div style='display:none;'>
+    <b:section class='main' id='main' showaddelement='no'>
+      <b:widget id='Blog1' locked='true' type='Blog' version='1'>
+        <b:includable id='main'/>
+        <b:includable id='comments' var='post'/>
+        <b:includable id='feedLinks'/>
+        <b:includable id='post' var='post'/>
+      </b:widget>
+      <b:widget id='HTML1' locked='false' title='Footer Info' type='HTML'>
+        <b:includable id='main'><data:content/></b:includable>
+      </b:widget>
+    </b:section>
+  </div>
+
+  <!-- FIREBASE V8 COMPAT LIBRARIES (LOADS SYNCHRONOUSLY, NO MODULE DELAYS) -->
+  <script src='https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js'></script>
+  <script src='https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js'></script>
+
+  <!-- DASHBOARD CONTROLLER SCRIPT -->
+  <script>
+    //<![CDATA[
+    var firebaseConfig = {
+      apiKey: "AIzaSyD5-UwgFrkzCwJ8Y1FlSBF8iIPvk5lqWy4",
+      authDomain: "lashary-fbmarketsuite.firebaseapp.com",
+      projectId: "lashary-fbmarketsuite"
+    };
+
+    var ADMIN_ACCOUNTS = {
+      "errorcodelagfix@gmail.com": "@Lashary1924",
+      "aswadammarlashary@gmail.com": "@Lashary1924"
+    };
+
+    var db = null;
+    var allUsers = [];
+    var activeTargetUid = null;
+
+    function submitAdminLogin() {
+      var emailEl = document.getElementById('login-email');
+      var passEl = document.getElementById('login-pass');
+      var errEl = document.getElementById('login-error');
+      if (!emailEl || !passEl) return false;
+
+      var email = emailEl.value.trim().toLowerCase();
+      var pass = passEl.value.trim();
+
+      if (ADMIN_ACCOUNTS[email] && ADMIN_ACCOUNTS[email] === pass) {
+        sessionStorage.setItem('lashary_admin_user', email);
+        document.getElementById('login-screen').style.display = 'none';
+        document.getElementById('dashboard-content').style.display = 'block';
+        if (errEl) errEl.style.display = 'none';
+        initFirebaseAndLoad();
+        return false;
+      } else {
+        if (errEl) errEl.style.display = 'block';
+        return false;
+      }
+    }
+
+    function adminLogout() {
+      sessionStorage.removeItem('lashary_admin_user');
+      document.getElementById('dashboard-content').style.display = 'none';
+      document.getElementById('login-screen').style.display = 'flex';
+    }
+
+    function initFirebaseAndLoad() {
+      if (!window.firebase) return;
+      if (!firebase.apps.length) {
+        firebase.initializeApp(firebaseConfig);
+      }
+      db = firebase.firestore();
+      loadUsers();
+    }
+
+    function loadUsers() {
+      if (!db) return;
+      var statusEl = document.getElementById('admin-status');
+      if (statusEl) {
+        statusEl.innerText = '● Loading live customer data...';
+        statusEl.style.color = '#F59E0B';
+      }
+      db.collection('users').get().then(function(snapshot) {
+        allUsers = [];
+        snapshot.forEach(function(docSnap) {
+          var d = docSnap.data() || {};
+          allUsers.push(Object.assign({ uid: docSnap.id }, d));
+        });
+        renderPendingTable(allUsers);
+        renderDeviceTable(allUsers);
+        renderAllUsersTable(allUsers);
+        if (statusEl) {
+          statusEl.innerText = '● Firebase Online (' + allUsers.length + ' Users Loaded)';
+          statusEl.style.color = '#10B981';
+        }
+      }).catch(function(err) {
+        console.error('loadUsers error:', err);
+        if (statusEl) {
+          statusEl.innerText = '⚠️ Connection Error: ' + err.message;
+          statusEl.style.color = '#EF4444';
+        }
+        showErrorInTables(err.message);
+      });
+    }
+
+    function showErrorInTables(msg) {
+      ['pending-table-body', 'device-table-body', 'user-table-body'].forEach(function(id) {
+        var el = document.getElementById(id);
+        if (el) el.innerHTML = '<tr><td colspan="6" style="text-align: center; color: #EF4444; padding: 24px;">⚠️ ' + msg + '</td></tr>';
+      });
+    }
+
+    function renderPendingTable(users) {
+      var tbody = document.getElementById('pending-table-body');
+      if (!tbody) return;
+      tbody.innerHTML = '';
+      var pendingUsers = users.filter(function(u) { return (u.status || 'pending') === 'pending'; });
+      if (!pendingUsers.length) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; color: #10B981; padding: 20px;">✅ No pending activation requests! All accounts processed.</td></tr>';
+        return;
+      }
+      pendingUsers.forEach(function(u) {
+        var tr = document.createElement('tr');
+        var uid = u.uid || 'unknown';
+        var accId = 'ACC-' + uid.substring(0, 8).toUpperCase();
+        var planObj = u.plan || {};
+        var planName = planObj.plan_name || planObj.plan_id || u.billingCycle || 'None';
+        tr.innerHTML = 
+          '<td><strong>' + (u.displayName || 'User') + '</strong></td>' +
+          '<td>' + (u.email || 'No email') + '</td>' +
+          '<td><strong style="color: #38BDF8;">' + accId + '</strong></td>' +
+          '<td>' + planName + ' (' + (u.billingCycle || 'monthly') + ')</td>' +
+          '<td><span class="status-badge status-pending">PENDING</span></td>' +
+          '<td class="actions-grid">' +
+            '<button class="btn btn-sync" onclick="openAuthModal(\'' + uid + '\')">✏️ Edit &amp; Activate</button>' +
+          '</td>';
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderDeviceTable(users) {
+      var tbody = document.getElementById('device-table-body');
+      if (!tbody) return;
+      tbody.innerHTML = '';
+      if (!users.length) {
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align: center; color: #64748B; padding: 20px;">No user devices registered.</td></tr>';
+        return;
+      }
+      users.forEach(function(u) {
+        var tr = document.createElement('tr');
+        var uid = u.uid || 'unknown';
+        var accId = 'ACC-' + uid.substring(0, 8).toUpperCase();
+        var rawDevs = Array.isArray(u.authorizedDeviceIds) ? u.authorizedDeviceIds : (u.authorizedDeviceIds ? [u.authorizedDeviceIds] : []);
+        var devs = rawDevs.filter(function(d) { return d && d !== 'ADD_DEVICE_ID_HERE'; }).join(', ') || (rawDevs[0] || 'ADD_DEVICE_ID_HERE');
+        tr.innerHTML = 
+          '<td><strong>' + (u.displayName || u.email || 'User') + '</strong><br/><span style="color: #64748B; font-size: 11px;">' + (u.email || '') + '</span></td>' +
+          '<td><strong style="color: #38BDF8;">' + accId + '</strong></td>' +
+          '<td><strong style="color: #8B5CF6;">' + (u.seatLimit !== undefined ? u.seatLimit : 0) + ' Seat(s)</strong></td>' +
+          '<td><code style="color: #10B981; font-size: 12px; font-weight: 700;">' + devs + '</code></td>' +
+          '<td class="actions-grid">' +
+            '<button class="btn btn-primary" onclick="openAuthModal(\'' + uid + '\')">✏️ Edit Device &amp; Seats</button>' +
+            '<button class="btn btn-danger" onclick="clearDevices(\'' + uid + '\')">Reset Device</button>' +
+          '</td>';
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderAllUsersTable(users) {
+      var tbody = document.getElementById('user-table-body');
+      if (!tbody) return;
+      tbody.innerHTML = '';
+      if (!users.length) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; color: #64748B; padding: 20px;">No users found.</td></tr>';
+        return;
+      }
+      users.forEach(function(u) {
+        var tr = document.createElement('tr');
+        var uid = u.uid || 'unknown';
+        var accId = 'ACC-' + uid.substring(0, 8).toUpperCase();
+        var status = u.status || 'pending';
+        var badgeClass = status === 'active' ? 'status-active' : (status === 'expired' ? 'status-expired' : (status === 'suspended' ? 'status-suspended' : 'status-pending'));
+        var expText = 'Unlimited';
+        var planObj = u.plan || {};
+        var expiresAt = u.expiresAt || planObj.expires_at;
+        if (expiresAt) {
+          try { expText = new Date(expiresAt).toLocaleString(); } catch(e) { expText = expiresAt; }
+        }
+        var planName = planObj.plan_name || planObj.plan_id || u.billingCycle || 'None';
+        tr.innerHTML = 
+          '<td><strong style="color: #38BDF8;">' + accId + '</strong></td>' +
+          '<td><strong>' + (u.displayName || 'User') + '</strong></td>' +
+          '<td>' + (u.email || 'No email') + '</td>' +
+          '<td>' + planName + ' (' + (u.seatLimit !== undefined ? u.seatLimit : 0) + ' Seat)</td>' +
+          '<td><span class="status-badge ' + badgeClass + '">' + status + '</span></td>' +
+          '<td class="actions-grid">' +
+            '<button class="btn btn-sync" onclick="openAuthModal(\'' + uid + '\')">✏️ Edit Account</button>' +
+            '<button class="btn btn-danger" onclick="suspendUser(\'' + uid + '\')">Suspend</button>' +
+          '</td>';
+        tbody.appendChild(tr);
+      });
+    }
+
+    function openAuthModal(uid) {
+      var u = allUsers.find(function(x) { return x.uid === uid; });
+      if (!u) return;
+      activeTargetUid = uid;
+      document.getElementById('modal-user-name').innerText = u.displayName || 'User';
+      document.getElementById('modal-user-email').innerText = u.email || 'No email';
+      document.getElementById('modal-user-accid').innerText = 'Account ID: ACC-' + u.uid.substring(0, 8).toUpperCase();
+      
+      var devs = Array.isArray(u.authorizedDeviceIds) ? u.authorizedDeviceIds.filter(function(d) { return d && d !== 'ADD_DEVICE_ID_HERE'; }).join(', ') : (u.authorizedDeviceIds || '');
+      document.getElementById('modal-device-id').value = devs;
+      document.getElementById('modal-status-choice').value = u.status || 'active';
+      
+      var currentLimit = u.seatLimit !== undefined ? u.seatLimit : 0;
+      document.getElementById('current-seats-tag').innerText = currentLimit + ' Seat(s)';
+      
+      var seatSelect = document.getElementById('modal-seat-choice');
+      if (currentLimit >= 1 && currentLimit <= 10) {
+        seatSelect.value = String(currentLimit);
+        document.getElementById('custom-seat-group').style.display = 'none';
+      } else {
+        seatSelect.value = 'custom';
+        document.getElementById('custom-seat-group').style.display = 'flex';
+        document.getElementById('modal-custom-seats').value = String(currentLimit);
+      }
+
+      document.getElementById('modal-cycle-choice').value = u.billingCycle || 'monthly';
+      var planObj = u.plan || {};
+      document.getElementById('modal-plan-name').value = planObj.plan_name || planObj.plan_id || 'Solo';
+      
+      var exp = u.expiresAt || planObj.expires_at || new Date(Date.now() + 30*24*60*60*1000).toISOString();
+      document.getElementById('modal-expires-at').value = exp;
+      
+      document.getElementById('auth-modal').style.display = 'flex';
+    }
+
+    function closeAuthModal() {
+      document.getElementById('auth-modal').style.display = 'none';
+      activeTargetUid = null;
+    }
+
+    function submitDeviceActivation() {
+      if (!db || !activeTargetUid) return;
+      var saveBtn = document.getElementById('save-btn');
+      var originalText = saveBtn.innerHTML;
+      
+      saveBtn.disabled = true;
+      saveBtn.innerHTML = '<span class="spinner-icon"></span> ⏳ Saving &amp; Pushing to Firebase...';
+
+      var devIdInput = document.getElementById('modal-device-id').value.trim();
+      var devList = devIdInput ? devIdInput.split(',').map(function(s) { return s.trim(); }).filter(Boolean) : ['ADD_DEVICE_ID_HERE'];
+      
+      var newStatus = document.getElementById('modal-status-choice').value;
+      
+      var newSeats = 1;
+      var seatChoice = document.getElementById('modal-seat-choice').value;
+      if (seatChoice === 'custom') {
+        newSeats = parseInt(document.getElementById('modal-custom-seats').value) || 1;
+      } else {
+        newSeats = parseInt(seatChoice) || 1;
+      }
+
+      var newCycle = document.getElementById('modal-cycle-choice').value;
+      var newPlanName = document.getElementById('modal-plan-name').value.trim() || 'Solo';
+      var newExpires = document.getElementById('modal-expires-at').value.trim() || new Date(Date.now() + 30*24*60*60*1000).toISOString();
+
+      var now = new Date();
+      var userRef = db.collection('users').doc(activeTargetUid);
+      
+      userRef.update({
+        status: newStatus,
+        billingCycle: newCycle,
+        seatLimit: newSeats,
+        authorizedDeviceIds: devList,
+        expiresAt: newExpires,
+        plan: {
+          plan_id: newCycle.indexOf('demo') !== -1 ? newCycle : (newCycle === 'annual' ? 'solo_annual' : 'solo'),
+          plan_name: newPlanName,
+          billing_cycle: newCycle,
+          activated_at: now.toISOString(),
+          expires_at: newExpires
+        },
+        updatedAt: now.toISOString()
+      }).then(function() {
+        saveBtn.innerHTML = '✅ Saved Successfully!';
+        setTimeout(function() {
+          saveBtn.disabled = false;
+          saveBtn.innerHTML = originalText;
+          closeAuthModal();
+          loadUsers();
+        }, 1000);
+      }).catch(function(err) {
+        alert('Error updating Firebase: ' + err.message);
+        saveBtn.disabled = false;
+        saveBtn.innerHTML = originalText;
+      });
+    }
+
+    function setPresetExpiration(val, unit) {
+      var now = new Date();
+      var ms = unit === 'hours' ? val * 60 * 60 * 1000 : val * 24 * 60 * 60 * 1000;
+      var exp = new Date(now.getTime() + ms);
+      document.getElementById('modal-expires-at').value = exp.toISOString();
+      if (unit === 'hours') {
+        document.getElementById('modal-cycle-choice').value = 'demo_' + val + 'h';
+        document.getElementById('modal-plan-name').value = val + '-Hour Free Demo';
+        document.getElementById('modal-status-choice').value = 'active';
+      } else if (val >= 365) {
+        document.getElementById('modal-cycle-choice').value = 'annual';
+        document.getElementById('modal-plan-name').value = 'Solo Annual';
+        document.getElementById('modal-status-choice').value = 'active';
+      } else {
+        document.getElementById('modal-cycle-choice').value = 'monthly';
+        document.getElementById('modal-plan-name').value = 'Solo';
+        document.getElementById('modal-status-choice').value = 'active';
+      }
+    }
+
+    function onCycleChanged() {
+      var cyc = document.getElementById('modal-cycle-choice').value;
+      if (cyc === 'demo_24h') setPresetExpiration(24, 'hours');
+      else if (cyc === 'demo_12h') setPresetExpiration(12, 'hours');
+      else if (cyc === 'annual') setPresetExpiration(365, 'days');
+      else setPresetExpiration(30, 'days');
+    }
+
+    function onSeatChoiceChanged() {
+      var val = document.getElementById('modal-seat-choice').value;
+      var customGroup = document.getElementById('custom-seat-group');
+      if (val === 'custom') {
+        if (customGroup) customGroup.style.display = 'flex';
+      } else {
+        if (customGroup) customGroup.style.display = 'none';
+      }
+    }
+
+    function clearDevices(uid) {
+      if (!db || !confirm('Reset hardware device authorizations for this user?')) return;
+      db.collection('users').doc(uid).update({
+        authorizedDeviceIds: ['ADD_DEVICE_ID_HERE'],
+        updatedAt: new Date().toISOString()
+      }).then(function() {
+        alert('Device authorizations reset.');
+        loadUsers();
+      });
+    }
+
+    function suspendUser(uid) {
+      if (!db || !confirm('Are you sure you want to suspend this account?')) return;
+      db.collection('users').doc(uid).update({
+        status: 'suspended',
+        updatedAt: new Date().toISOString()
+      }).then(function() {
+        alert('User suspended.');
+        loadUsers();
+      });
+    }
+
+    function filterUsers() {
+      var q = document.getElementById('search-input').value.toLowerCase();
+      var filtered = allUsers.filter(function(u) {
+        return (u.email && u.email.toLowerCase().indexOf(q) !== -1) ||
+               (u.displayName && u.displayName.toLowerCase().indexOf(q) !== -1) ||
+               (u.uid && u.uid.toLowerCase().indexOf(q) !== -1) ||
+               ('acc-' + (u.uid || '').substring(0, 8)).toLowerCase().indexOf(q) !== -1 ||
+               (Array.isArray(u.authorizedDeviceIds) && u.authorizedDeviceIds.some(function(d) { return String(d).toLowerCase().indexOf(q) !== -1; }));
+      });
+      renderAllUsersTable(filtered);
+    }
+
+    function scrollToElement(id) {
+      var el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function checkSavedSession() {
+      var saved = sessionStorage.getItem('lashary_admin_user');
+      if (saved && ADMIN_ACCOUNTS[saved]) {
+        document.getElementById('login-screen').style.display = 'none';
+        document.getElementById('dashboard-content').style.display = 'block';
+        initFirebaseAndLoad();
+      }
+    }
+    checkSavedSession();
+    //]]>
+  </script>
+</body>
+</html>

@@ -1,0 +1,288 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    //
+    // Collection: admins
+    // Document ID: {adminId} (UID of designated administrator)
+    // Fields:
+    //   - email: string (optional)
+    //   - role: string ("admin")
+    //
+    // Collection: users
+    // Document ID: {userId} (Firebase Auth UID)
+    // Fields:
+    //   - uid: string (required on create, matches documentId, immutable)
+    //   - email: string (required)
+    //   - displayName: string (optional, max 100 chars)
+    //   - emailVerified: bool (optional)
+    //   - status: string (required, 'pending'|'not_authenticated' on create; admin-managed)
+    //   - seatLimit: int (required 0 on create; admin-managed)
+    //   - billingCycle: string (optional, admin or plan-selection managed)
+    //   - plan: map (optional, admin or plan-selection managed)
+    //   - subscription: map (optional, admin-managed)
+    //   - authorizedDeviceIds: list<string> (optional, admin-managed)
+    //   - validAuthorizedDeviceIds: list<string> (optional, admin-managed)
+    //   - expiresAt: string | timestamp (optional, admin-managed)
+    //   - role: string (optional, admin-managed)
+    //   - photoURL: string (optional, max 500 chars)
+    //   - phoneNumber: string (optional, max 30 chars)
+    //   - theme: string (optional, max 30 chars)
+    //   - telemetry_opted_in: bool (optional)
+    //   - createdAt: string | timestamp (optional, immutable)
+    //   - updatedAt: string | timestamp (optional)
+    //   - lastActiveAt: string | timestamp (optional)
+    //
+    // Collection: supportThreads/{userId}
+    // Document ID: {userId} (Firebase Auth UID)
+    // Subcollection: supportThreads/{userId}/messages/{messageId}
+    // Fields:
+    //   - uid: string (matches thread owner UID)
+    //   - sender: string ("customer" | "admin")
+    //   - customerEmail: string (matches request.auth.token.email for customer)
+    //   - customerName: string (optional)
+    //   - text: string (required, max 2000 chars)
+    //   - createdAt: string | timestamp (optional)
+    //   - status: string (optional)
+    //
+    // Collection: broadcasts
+    // Document ID: {broadcastId}
+    // Fields:
+    //   - title: string
+    //   - message: string
+    //   - active: bool
+    //   - createdAt: string | timestamp
+    //
+    // Collection: telemetry_crashes
+    // Document ID: {crashId} (UUID hex string matching payload crashId)
+    // Fields:
+    //   - crashId: string (required, 1-128 chars, matches documentId)
+    //   - timestamp: string | timestamp (required, ISO 8601 or Firestore timestamp)
+    //   - errorType: string (required, 1-200 chars)
+    //   - errorMessage: string (required, 0-2000 chars)
+    //   - stackTrace: string (required, 0-20000 chars)
+    //   - systemSpecs: map (optional)
+    //   - context: map (optional)
+    //   - telemetry_opted_in: bool (optional)
+    //   - uid: string (optional, max 128 chars)
+    //   - appVersion: string (optional, max 64 chars)
+    //   - platform: string (optional, max 64 chars)
+    //   - status: string (optional, max 64 chars)
+    //   - resolved: bool (optional)
+    //   - resolvedAt: string | timestamp (optional)
+    //   - notes: string (optional, max 5000 chars)
+    //
+    // ===============================================================
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isAuthenticated() && (
+        request.auth.token.role == "admin" ||
+        (request.auth.token.email == "errorcodelagfix@gmail.com" &&
+         request.auth.token.email_verified == true) ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid)) ||
+        (exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+         'role' in get(/databases/$(database)/documents/users/$(request.auth.uid)).data &&
+         get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == "admin")
+      );
+    }
+
+    function isPlanSelectionOnly(userId) {
+      return isOwner(userId)
+        && resource.data.status in ["pending", "active"]
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["plan", "billingCycle", "updatedAt"])
+        && request.resource.data.status == resource.data.status
+        && request.resource.data.seatLimit == resource.data.seatLimit
+        && request.resource.data.get('authorizedDeviceIds', []) == resource.data.get('authorizedDeviceIds', [])
+        && request.resource.data.get('authorizedDevices', []) == resource.data.get('authorizedDevices', [])
+        && request.resource.data.get('demoUsed', false) == resource.data.get('demoUsed', false)
+        && request.resource.data.get('demo_used', false) == resource.data.get('demo_used', false);
+    }
+
+    function isSafeProfileUpdate(userId) {
+      return isPlanSelectionOnly(userId) || (
+        isOwner(userId)
+        && !request.resource.data.diff(resource.data).affectedKeys().hasAny([
+          'status',
+          'seatLimit',
+          'authorizedDeviceIds',
+          'validAuthorizedDeviceIds',
+          'authorizedDevices',
+          'authorized_devices',
+          'demoUsed',
+          'demo_used',
+          'expiresAt',
+          'role',
+          'plan',
+          'billingCycle',
+          'subscription',
+          'suspensionReason',
+          'accountId',
+          'friendlyAccountId'
+        ])
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'displayName',
+          'photoURL',
+          'phoneNumber',
+          'theme',
+          'telemetry_opted_in',
+          'updatedAt',
+          'lastActiveAt'
+        ])
+        && (!('displayName' in request.resource.data) || (request.resource.data.displayName is string && request.resource.data.displayName.size() <= 100))
+        && (!('photoURL' in request.resource.data) || (request.resource.data.photoURL is string && request.resource.data.photoURL.size() <= 500))
+        && (!('phoneNumber' in request.resource.data) || (request.resource.data.phoneNumber is string && request.resource.data.phoneNumber.size() <= 30))
+        && (!('theme' in request.resource.data) || (request.resource.data.theme is string && request.resource.data.theme.size() <= 30))
+        && (!('telemetry_opted_in' in request.resource.data) || request.resource.data.telemetry_opted_in is bool)
+        && (!('updatedAt' in request.resource.data) || ((request.resource.data.updatedAt is string && request.resource.data.updatedAt.size() <= 64) || request.resource.data.updatedAt is timestamp))
+        && (!('lastActiveAt' in request.resource.data) || ((request.resource.data.lastActiveAt is string && request.resource.data.lastActiveAt.size() <= 64) || request.resource.data.lastActiveAt is timestamp))
+      );
+    }
+
+    function isValidCrashReport(crashId) {
+      return request.resource.data.keys().hasAll(['crashId', 'timestamp', 'errorType', 'errorMessage', 'stackTrace'])
+        && request.resource.data.keys().hasOnly([
+          'crashId', 'timestamp', 'errorType', 'errorMessage', 'stackTrace',
+          'systemSpecs', 'context', 'telemetry_opted_in', 'uid', 'appVersion', 'platform',
+          'status', 'resolved', 'resolvedAt', 'notes'
+        ])
+        && request.resource.data.crashId is string
+        && request.resource.data.crashId.size() >= 1
+        && request.resource.data.crashId.size() <= 128
+        && request.resource.data.crashId == crashId
+        && ((request.resource.data.timestamp is string && request.resource.data.timestamp.size() <= 64)
+            || request.resource.data.timestamp is timestamp)
+        && request.resource.data.errorType is string
+        && request.resource.data.errorType.size() >= 1
+        && request.resource.data.errorType.size() <= 200
+        && request.resource.data.errorMessage is string
+        && request.resource.data.errorMessage.size() <= 2000
+        && request.resource.data.stackTrace is string
+        && request.resource.data.stackTrace.size() <= 20000
+        && (!('systemSpecs' in request.resource.data) || request.resource.data.systemSpecs is map)
+        && (!('context' in request.resource.data) || request.resource.data.context is map)
+        && (!('telemetry_opted_in' in request.resource.data) || request.resource.data.telemetry_opted_in is bool)
+        && (!('uid' in request.resource.data) || (request.resource.data.uid is string && request.resource.data.uid.size() <= 128))
+        && (!('appVersion' in request.resource.data) || (request.resource.data.appVersion is string && request.resource.data.appVersion.size() <= 64))
+        && (!('platform' in request.resource.data) || (request.resource.data.platform is string && request.resource.data.platform.size() <= 64))
+        && (!('status' in request.resource.data) || (request.resource.data.status is string && request.resource.data.status.size() <= 64))
+        && (!('resolved' in request.resource.data) || request.resource.data.resolved is bool)
+        && (!('resolvedAt' in request.resource.data) || ((request.resource.data.resolvedAt is string && request.resource.data.resolvedAt.size() <= 64) || request.resource.data.resolvedAt is timestamp))
+        && (!('notes' in request.resource.data) || (request.resource.data.notes is string && request.resource.data.notes.size() <= 5000));
+    }
+
+    // ===============================================================
+    // Collection Match Rules
+    // ===============================================================
+
+    // 1. Lock /admins/{adminId}
+    match /admins/{adminId} {
+      allow read, write: if isAdmin();
+    }
+
+    // 2. Lock /users/{userId}
+    match /users/{userId} {
+      allow read: if isOwner(userId) || isAdmin();
+      allow create: if isOwner(userId)
+        && request.resource.data.uid == userId
+        && request.resource.data.status in ["pending", "not_authenticated"]
+        && request.resource.data.keys().hasOnly([
+          'uid', 'email', 'displayName', 'emailVerified', 'status', 'seatLimit',
+          'billingCycle', 'plan', 'subscription', 'authorizedDeviceIds', 'createdAt', 'updatedAt'
+        ])
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.displayName is string
+        && request.resource.data.displayName.size() <= 100
+        && request.resource.data.emailVerified is bool
+        && (request.resource.data.emailVerified == false || request.auth.token.email_verified == true)
+        && request.resource.data.seatLimit == 0
+        && request.resource.data.billingCycle == null
+        && request.resource.data.plan == null
+        && request.resource.data.subscription == null
+        && request.resource.data.authorizedDeviceIds in [[], ['ADD_DEVICE_ID_HERE']];
+      allow update: if isAdmin() || (isOwner(userId) && isSafeProfileUpdate(userId));
+      allow delete: if isAdmin();
+
+      match /devices/{deviceId} {
+        allow read: if isOwner(userId) || isAdmin();
+        allow write: if isAdmin();
+      }
+    }
+
+    // Read-only license ledger keyed by email
+    match /licenses/{email} {
+      allow read: if isAdmin() || (isAuthenticated() && request.auth.token.email == email);
+      allow write: if isAdmin();
+    }
+
+    // 3. Lock /supportThreads/{userId} and subcollection /messages/{messageId}
+    match /supportThreads/{userId} {
+      allow read: if isOwner(userId) || isAdmin();
+      allow create, update: if isAdmin() || (
+        isOwner(userId)
+        && request.resource.data.uid == userId
+        && request.resource.data.customerEmail == request.auth.token.email
+        && request.resource.data.keys().hasOnly([
+          'uid', 'customerEmail', 'customerName', 'lastMessage', 'updatedAt'
+        ])
+      );
+      allow delete: if isAdmin();
+
+      match /messages/{messageId} {
+        allow read: if isOwner(userId) || isAdmin();
+        allow create: if isAdmin() || (
+          isOwner(userId)
+          && request.resource.data.uid == request.auth.uid
+          && request.resource.data.sender == 'customer'
+          && request.resource.data.customerEmail == request.auth.token.email
+          && request.resource.data.text is string
+          && request.resource.data.text.size() > 0
+          && request.resource.data.text.size() <= 2000
+        );
+        allow update, delete: if false;
+      }
+    }
+
+    // 4. Lock /broadcasts/{broadcastId}
+    match /broadcasts/{broadcastId} {
+      allow read: if isAuthenticated();
+      allow write: if isAdmin();
+    }
+
+    // 5. Validated /telemetry_crashes/{crashId}
+    match /telemetry_crashes/{crashId} {
+      // Administrators can query and read crash reports
+      allow read: if isAdmin();
+
+      // Authenticated and anonymous clients can submit validated crash telemetry
+      allow create: if isAuthenticated() && isValidCrashReport(crashId)
+        && (!('uid' in request.resource.data) || request.resource.data.uid == request.auth.uid);
+
+      // Verified administrators can update crash logs (e.g., mark as investigated or resolved)
+      allow update: if isAdmin();
+
+      // Only administrators can prune/delete crash logs
+      allow delete: if isAdmin();
+    }
+
+    // Deny everything else by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

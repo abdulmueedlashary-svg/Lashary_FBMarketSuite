@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Lashary FBMarketSuite Cookie Grabber",
+  "version": "1.5.0",
+  "description": "1-Click Facebook Session & Cookie Extractor for Lashary FBMarketSuite",
+  "permissions": [
+    "cookies",
+    "activeTab",
+    "storage"
+  ],
+  "host_permissions": [
+    "*://*.facebook.com/*",
+    "http://127.0.0.1/*",
+    "http://localhost/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": "icon.png"
+  },
+  "icons": {
+    "16": "icon.png",
+    "48": "icon.png",
+    "128": "icon.png"
+  }
+}
