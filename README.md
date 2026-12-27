@@ -14,6 +14,26 @@ Lashary FBMarketSuite (OmniSeller) is an open-source Windows x64 desktop applica
 
 > Licensed under the [MIT License](LICENSE). You are free to use, modify, and distribute this software with attribution to **LASHARY SOFTWARES (Abdul Mueed Lashary)**.
 
+<p align="center">
+  <a href="#key-features">Features</a> •
+  <a href="#visual-showcase">Showcase</a> •
+  <a href="#the-journey">The Journey</a> •
+  <a href="#architecture">Architecture</a> •
+  <a href="#local-setup">Quick Start</a> •
+  <a href="#contributing">Contributing</a>
+</p>
+
+---
+
+## Key Features
+
+- **Multi-Account & Profile Isolation**: Manage Facebook Marketplace profiles with Playwright browser contexts and DPAPI-encrypted local session storage.
+- **Smart Listing & Bulk Catalog**: Create, schedule, relist, and manage item, vehicle, property, and rental listings with US Census location lookup.
+- **AI Video Studio & Creative Tools**: Built-in video compositor, captioning, and AI listing preview/generation helpers.
+- **Group Suite & Engagement Radars**: Automated group posting, auto-reply runner, client hunting radar, ghosting radar, and lead recovery.
+- **Telemetry & Job Queue**: Real-time loopback SSE/HTTP event stream, SQLite WAL persistence, and live job monitoring.
+- **Production Packaging**: PyInstaller sidecar bundling + Inno Setup Windows x64 installer pipeline.
+
 ---
 
 ## Visual Showcase

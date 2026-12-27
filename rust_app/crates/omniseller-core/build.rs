@@ -221,7 +221,7 @@ fn main() {
     });
 
     let entries: &[(&str, u32, &str)] = &[
-        ("FIREBASE_API_KEY", 1, "AIzaSyD5-UwgFrkzCwJ8Y1FlSBF8iIPvk5lqWy4"),
+        ("FIREBASE_API_KEY", 1, "YOUR_FIREBASE_API_KEY"),
         ("FIREBASE_PROJECT_ID", 2, "lashary-fbmarketsuite"),
         ("FIREBASE_AUTH_DOMAIN", 3, "lashary-fbmarketsuite.firebaseapp.com"),
         (

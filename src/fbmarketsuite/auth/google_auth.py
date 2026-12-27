@@ -35,7 +35,7 @@ class OAuthCallbackHandler(LoopbackRequestHandler):
         cls.nonce = secrets.token_urlsafe(32)
         cls.received_auth_data = None
         cls.error_message = None
-        cls.api_key = api_key or "AIzaSyD5-UwgFrkzCwJ8Y1FlSBF8iIPvk5lqWy4"
+        cls.api_key = api_key or os.environ.get("FIREBASE_API_KEY", "YOUR_FIREBASE_API_KEY")
         cls.auth_domain = auth_domain or "lashary-fbmarketsuite.firebaseapp.com"
         cls.project_id = project_id or "lashary-fbmarketsuite"
 
@@ -362,7 +362,7 @@ class GoogleAuthHandler:
 
     def __init__(self, config: FirebaseConfig):
         self.config = config
-        self.api_key = config.api_key or "AIzaSyD5-UwgFrkzCwJ8Y1FlSBF8iIPvk5lqWy4"
+        self.api_key = config.api_key or os.environ.get("FIREBASE_API_KEY", "YOUR_FIREBASE_API_KEY")
         self.auth_domain = config.auth_domain or "lashary-fbmarketsuite.firebaseapp.com"
         self.project_id = config.project_id or "lashary-fbmarketsuite"
 

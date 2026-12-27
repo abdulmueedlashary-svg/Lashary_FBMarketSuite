@@ -78,7 +78,7 @@ class FirebaseConfig:
                 pass
 
         app_env = "PRODUCTION" if getattr(sys, "frozen", False) else os.environ.get("APP_ENV", "PRODUCTION").strip()
-        api_key = os.environ.get("FIREBASE_API_KEY", public_config.get("api_key", "AIzaSyD5-UwgFrkzCwJ8Y1FlSBF8iIPvk5lqWy4")).strip()
+        api_key = os.environ.get("FIREBASE_API_KEY", public_config.get("api_key", "YOUR_FIREBASE_API_KEY")).strip()
         project_id = os.environ.get("FIREBASE_PROJECT_ID", public_config.get("project_id", "lashary-fbmarketsuite")).strip()
         auth_domain = os.environ.get("FIREBASE_AUTH_DOMAIN", public_config.get("auth_domain", "lashary-fbmarketsuite.firebaseapp.com")).strip()
         google_client_id = os.environ.get("GOOGLE_OAUTH_CLIENT_ID", public_config.get("google_oauth_client_id", "783022901550-ms95iekgoaqi22eordrere7dcqmi2u5l.apps.googleusercontent.com")).strip()

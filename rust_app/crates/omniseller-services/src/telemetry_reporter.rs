@@ -216,7 +216,7 @@ mod tests {
     fn sanitizes_secrets_and_enforces_firestore_field_bounds() {
         let report = build_sanitized_report(
             "cdp_selector_miss",
-            "Failed with c_user=99999; xs=secret_tok and AIzaSyD5-UwgFrkzCwJ8Y1FlSBF8iIPvk5lqWy4",
+            "Failed with c_user=99999; xs=secret_tok and AIzaSyExampleFakeKeyForUnitTestOnly1234567",
             "at workflows.rs:880",
             json!({
                 "stage": "publish",

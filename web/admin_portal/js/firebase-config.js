@@ -22,7 +22,7 @@ import {
 } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js';
 
 export const firebaseConfig = {
-  apiKey: 'AIzaSyD5-UwgFrkzCwJ8Y1FlSBF8iIPvk5lqWy4',
+  apiKey: 'YOUR_FIREBASE_API_KEY',
   authDomain: 'lashary-fbmarketsuite.firebaseapp.com',
   projectId: 'lashary-fbmarketsuite',
   storageBucket: 'lashary-fbmarketsuite.appspot.com',
