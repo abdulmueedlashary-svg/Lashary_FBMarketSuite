@@ -13,6 +13,7 @@
 [![GitHub Contributors](https://img.shields.io/github/contributors/abdulmueedlashary-svg/Lashary_FBMarketSuite?style=for-the-badge&color=orange)](https://github.com/abdulmueedlashary-svg/Lashary_FBMarketSuite/graphs/contributors)
 [![GitHub Repo Size](https://img.shields.io/github/repo-size/abdulmueedlashary-svg/Lashary_FBMarketSuite?style=for-the-badge&color=teal)](https://github.com/abdulmueedlashary-svg/Lashary_FBMarketSuite)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](LICENSE)
+[![Stack: Rust + Flutter + Python](https://img.shields.io/badge/Stack-Rust%20%2B%20Flutter%20%2B%20Python-orange.svg?style=for-the-badge)](#architecture)
 [![Platform: Windows x64](https://img.shields.io/badge/Platform-Windows%20x64-0078D6.svg?style=for-the-badge)](#local-setup)
 
 Lashary FBMarketSuite (OmniSeller) is an open-source Windows x64 desktop application built with **Flutter** and **Python** for managing Facebook Marketplace accounts, listing drafts, campaigns, schedules, AI video/listing tools, and browser automation jobs.
@@ -32,7 +33,8 @@ Lashary FBMarketSuite (OmniSeller) is an open-source Windows x64 desktop applica
 
 ## Key Features
 
-- **Multi-Account & Profile Isolation**: Manage Facebook Marketplace profiles with Playwright browser contexts and DPAPI-encrypted local session storage.
+- **MarketDesk Rust + Tauri Engine (`rust_app/`)**: Native Rust workspace (`omniseller-core`, `omniseller-auth`, `omniseller-cdp`, `omniseller-mcp`, `omniseller-services`) with Tauri desktop shell and React/Vite UI.
+- **Multi-Account & Profile Isolation**: Manage Facebook Marketplace profiles with Playwright/CDP browser contexts and DPAPI-encrypted local session storage.
 - **Smart Listing & Bulk Catalog**: Create, schedule, relist, and manage item, vehicle, property, and rental listings with US Census location lookup.
 - **AI Video Studio & Creative Tools**: Built-in video compositor, captioning, and AI listing preview/generation helpers.
 - **Group Suite & Engagement Radars**: Automated group posting, auto-reply runner, client hunting radar, ghosting radar, and lead recovery.
@@ -74,6 +76,7 @@ Lashary FBMarketSuite (OmniSeller) is an open-source Windows x64 desktop applica
 
 | Path | Responsibility |
 | --- | --- |
+| `rust_app/` | **MarketDesk** Rust + Tauri desktop shell (`src-tauri/`, `ui/`, and crates `omniseller-core`, `omniseller-auth`, `omniseller-cdp`, `omniseller-mcp`, `omniseller-services`) |
 | `flutter_frontend/` | Windows frontend, navigation, account and listing tools, settings, and video studio |
 | `src/fbmarketsuite/ipc/` | Loopback HTTP API, token authentication, job events, domain routes, and automation controller |
 | `src/fbmarketsuite/` | Python services, Playwright browser automation, Firebase sign-in, subscription and device checks, and local storage |
@@ -100,6 +103,16 @@ flutter run -d windows
 Copy `.env.example` to `.env` at the repository root. Set `APP_ENV=DEVELOPMENT` for local mock sign-in. To exercise real sign-in, set `APP_ENV=PRODUCTION` and supply the public client configuration of a Firebase test project. Use the release project's public identifiers when packaging for distribution. Keep service-account credentials and other secrets outside this repository.
 
 On customer machines, video export requires a separate FFmpeg installation on PATH. The Windows installer leaves FFmpeg distribution to its provider. Source development can use the installed `imageio-ffmpeg` Python dependency. Narration requires network access to the speech provider. The local renderer can export an MP4 with captions and no narration when the provider is unavailable.
+
+### MarketDesk (Rust + Tauri)
+
+```powershell
+Set-Location rust_app
+cargo test --workspace
+Set-Location ui
+npm install
+npm run build
+```
 
 ## Tests
 
