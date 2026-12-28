@@ -92,7 +92,7 @@ jobs:
           REPO=$(echo "${{ github.repository }}" | tr '[:upper:]' '[:lower:]')
           echo "tag=$TAG" >> "$GITHUB_OUTPUT"
           echo "image=ghcr.io/$REPO" >> "$GITHUB_OUTPUT"
-      - uses: docker/build-push-action@v6
+      - uses: docker/build-push-action@v7
         with:
           context: .
           push: true
