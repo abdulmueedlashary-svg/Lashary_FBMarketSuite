@@ -37,7 +37,7 @@ jobs:
       - name: Build Flutter Windows Release
         working-directory: flutter_frontend
         run: |
-          flutter pub get --enforce-lockfile
+          flutter pub get
           flutter build windows --release
       - name: Package Flutter Windows Release
         shell: pwsh
