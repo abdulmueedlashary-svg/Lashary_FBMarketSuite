@@ -506,6 +506,7 @@ class _SellerToolsPageState extends State<SellerToolsPage> with SingleTickerProv
                   const SizedBox(width: 8),
                   OutlinedButton.icon(
                     onPressed: () async {
+                      // ignore: deprecated_member_use
                       final path = await FilePicker.getDirectoryPath();
                       if (path != null) {
                         setState(() => _dupFolderCtrl.text = path);

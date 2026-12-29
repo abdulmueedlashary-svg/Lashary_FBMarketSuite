@@ -373,6 +373,7 @@ class _AiScratchGeneratorDialogState extends State<_AiScratchGeneratorDialog> {
   }
 
   Future<void> _pickPhotosFolder() async {
+    // ignore: deprecated_member_use
     final selectedDirectory = await FilePicker.getDirectoryPath(
       dialogTitle: 'Select Photos Folder for Generated Listings',
     );

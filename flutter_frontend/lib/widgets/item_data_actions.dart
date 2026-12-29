@@ -81,6 +81,7 @@ extension _ItemDataActionsExt on _ItemDataDialogState {
 
 
   Future<void> _addFolderPhotos({required bool forStandard}) async {
+    // ignore: deprecated_member_use
     final selectedDirectory = await FilePicker.getDirectoryPath(
       dialogTitle: 'Select Photos Folder',
     );
@@ -404,6 +405,7 @@ extension _ItemDataActionsExt on _ItemDataDialogState {
   }
 
   Future<void> _loadFolderAsProducts() async {
+    // ignore: deprecated_member_use
     final selectedDirectory = await FilePicker.getDirectoryPath(
       dialogTitle: 'Choose Product Photos Folder',
     );

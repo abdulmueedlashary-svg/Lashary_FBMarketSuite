@@ -62,6 +62,7 @@ class _ScrapeDataPageState extends State<ScrapeDataPage> {
   }
 
   Future<void> _chooseOutputFile() async {
+    // ignore: deprecated_member_use
     final selectedDir = await FilePicker.getDirectoryPath(
       dialogTitle: 'Choose directory for CSV export',
     );

@@ -53,6 +53,7 @@ class _InventoryPageState extends State<InventoryPage> {
       return;
     }
 
+    // ignore: deprecated_member_use
     final selectedDir = await FilePicker.getDirectoryPath(
       dialogTitle: 'Select Backup Destination Folder (SSD / Drive)',
     );
