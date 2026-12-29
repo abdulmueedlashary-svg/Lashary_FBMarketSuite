@@ -2941,7 +2941,7 @@ dependencies = [
 name = "omniseller-auth"
 version = "2.7.0"
 dependencies = [
- "base64 0.22.1",
+ "base64 0.23.1",
  "chrono",
  "omniseller-core",
  "rand 0.9.5",
@@ -2977,7 +2977,7 @@ dependencies = [
 name = "omniseller-core"
 version = "2.7.0"
 dependencies = [
- "base64 0.22.1",
+ "base64 0.23.1",
  "chrono",
  "ed25519-dalek",
  "flate2",
@@ -3033,7 +3033,7 @@ dependencies = [
 name = "omniseller-services"
 version = "2.7.0"
 dependencies = [
- "base64 0.22.1",
+ "base64 0.23.1",
  "chrono",
  "ed25519-dalek",
  "flate2",
